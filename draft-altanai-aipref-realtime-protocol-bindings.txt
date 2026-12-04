@@ -3,9 +3,9 @@
 
 
 AI Preferences                                                  A. Bisht
-Internet-Draft                                                     Cisco
-Intended status: Standards Track                        23 November 2026
-Expires: 27 May 2027
+Internet-Draft                                             Cisco Systems
+Intended status: Standards Track                         4 December 2026
+Expires: 7 June 2027
 
 
              AI Preferences for Real-Time Protocol Bindings
@@ -58,7 +58,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 27 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -978,5 +978,5 @@ A.3.  Edge-Case Matrix
 Author's Address
 
    Altanai Bisht
-   Cisco
+   Cisco Systems
    Email: albisht@cisco.com
