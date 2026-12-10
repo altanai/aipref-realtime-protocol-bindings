@@ -7,7 +7,7 @@
 <title>AI Preferences for Real-Time Protocol Bindings</title>
 <meta content="Altanai Bisht" name="author">
 <meta content="
-       This document defines how Artificial Intelligence (AI) preference expressions are bound to signaling and media protocols used for real-time, session-based communications such as the Session Initiation Protocol (SIP) and associated Session Description Protocol (SDP) offers. It specifies a reusable binding model, concrete SIP header field conventions, and SDP attributes that allow endpoints, intermediary services, and AI assistants to advertise, negotiate, and enforce requirements about AI-driven processing of session metadata, media control events, and telemetry. The goal is to align real-time protocol behavior with the AI Preferences (AIPREF) vocabulary without disrupting existing call control semantics. 
+       This document describes how to associate explicitly stated AI usage preferences with content in a real-time Session Initiation Protocol (SIP) session. The initial use case is an endpoint conveying a preference for the media it sends in a particular Session Description Protocol (SDP) media description. The binding reuses the AI Preferences (AIPREF) vocabulary and describes how preferences can be conveyed and updated without making preference acceptance part of call establishment. It does not define new usage categories or enforce the preferences it conveys. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="AI preferences" name="keyword">
@@ -18,17 +18,17 @@
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-altanai-aipref-realtime-protocol-bindings.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1048,7 +1048,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Bisht</td>
-<td class="center">Expires 7 June 2027</td>
+<td class="center">Expires 13 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-altanai-aipref-realtime-protocol-bindings-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-04" class="published">4 December 2026</time>
+<time datetime="2026-12-10" class="published">10 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-13">13 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1079,7 +1079,7 @@ svg {
 <h1 id="title">AI Preferences for Real-Time Protocol Bindings</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document defines how Artificial Intelligence (AI) preference expressions are bound to signaling and media protocols used for real-time, session-based communications such as the Session Initiation Protocol (SIP) and associated Session Description Protocol (SDP) offers. It specifies a reusable binding model, concrete SIP header field conventions, and SDP attributes that allow endpoints, intermediary services, and AI assistants to advertise, negotiate, and enforce requirements about AI-driven processing of session metadata, media control events, and telemetry. The goal is to align real-time protocol behavior with the AI Preferences (AIPREF) vocabulary without disrupting existing call control semantics.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document describes how to associate explicitly stated AI usage preferences with content in a real-time Session Initiation Protocol (SIP) session. The initial use case is an endpoint conveying a preference for the media it sends in a particular Session Description Protocol (SDP) media description. The binding reuses the AI Preferences (AIPREF) vocabulary and describes how preferences can be conveyed and updated without making preference acceptance part of call establishment. It does not define new usage categories or enforce the preferences it conveys.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1116,7 +1116,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 13 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1275,27 +1275,13 @@ svg {
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-category-trigger-decision-t" class="internal xref">Category Trigger Decision Tree and Edge-Case Matrix</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-worked-attachment-examples" class="internal xref">Worked Attachment Examples</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-decision-tree" class="internal xref">Decision Tree</a></p>
+                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-when-signaling-adds-value" class="internal xref">When Signaling Adds Value</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-worked-examples" class="internal xref">Worked Examples</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2.2.1">
-                    <p id="section-toc.1-1.13.2.2.2.1.1"><a href="#appendix-A.2.1" class="auto internal xref">A.2.1</a>.  <a href="#name-example-a-search-snippet-on" class="internal xref">Example A: Search Snippet Only</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2.2.2">
-                    <p id="section-toc.1-1.13.2.2.2.2.1"><a href="#appendix-A.2.2" class="auto internal xref">A.2.2</a>.  <a href="#name-example-b-search-plus-groun" class="internal xref">Example B: Search Plus Grounded Answer</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2.2.3">
-                    <p id="section-toc.1-1.13.2.2.2.3.1"><a href="#appendix-A.2.3" class="auto internal xref">A.2.3</a>.  <a href="#name-example-c-search-plus-conti" class="internal xref">Example C: Search Plus Continuous Learning</a></p>
-</li>
-                </ul>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
-                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-edge-case-matrix" class="internal xref">Edge-Case Matrix</a></p>
+                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-media-scope-and-updates" class="internal xref">Media Scope and Updates</a></p>
 </li>
             </ul>
 </li>
@@ -1311,28 +1297,24 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">Real-time communications (RTC) deployments are increasingly assisted by AI-driven components that evaluate signaling metadata, media control messages, and quality of experience (QoE) measurements. Examples include AI-based call routing, automated troubleshooting, adaptive encoding, or compliance monitoring. When these components operate on user or service provider data, the AI Preferences (AIPREF) working group requires that stakeholders can express and enforce preferences that describe what AI systems may inspect, retain, or export.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">Existing AIPREF documents define preference vocabularies and repository behavior, but do not specify how those preferences are conveyed through session control protocols. This document fills that gap for SIP-based systems and applies the same pattern to other RTC bindings that reuse SIP constructs (including SIP events, PUBLISH, and WebRTC gateways). The binding guidance is protocol-agnostic where possible so that additional RTC protocols (such as XMPP Jingle or proprietary session controllers) can follow the same pattern.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-1">When one application controls a call and its AI features, a local setting or application API can make preferences available to the processor. That setting may not reach another service that receives and processes the media. This document examines the case where independently operated SIP systems need to associate an explicit usage preference with the media exchanged on a call leg and have no shared application interface to convey it.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">The AIPREF vocabulary <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span> defines the meaning of usage preferences. Its HTTP attachment companion <span>[<a href="#I-D.ietf-aipref-attach" class="cite xref">I-D.ietf-aipref-attach</a>]</span> associates those preferences with content obtained via HTTP. This document considers association with live media described by SDP; it does not change the HTTP attachment mechanism. Appendix A compares signaling with application configuration and attachment to a recording.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <div id="goals">
 <section id="section-1.1">
         <h3 id="name-goals">
 <a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-goals" class="section-name selfRef">Goals</a>
         </h3>
-<p id="section-1.1-1">The binding framework <span class="bcp14">MUST</span>:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-1.1-2">
-<li id="section-1.1-2.1">
-            <p id="section-1.1-2.1.1">Preserve backwards compatibility with SIP user agents, gateways, and middleboxes that are unaware of AI preference signaling.<a href="#section-1.1-2.1.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1.1-1.1">
+            <p id="section-1.1-1.1.1">Convey a statement and identify the media it applies to without requiring peer support to establish the call.<a href="#section-1.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.1-2.2">
-            <p id="section-1.1-2.2.1">Permit endpoints and administrative domains to advertise locally enforced AI policies and to consume peer policies before AI processing begins.<a href="#section-1.1-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.1-1.2">
+            <p id="section-1.1-1.2.1">Let the recipient distinguish an existing statement from its replacement or withdrawal in a mid-dialog update.<a href="#section-1.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.1-2.3">
-            <p id="section-1.1-2.3.1">Support mid-dialog updates so that AI processing can adapt when session context changes (e.g., escalation from audio to video, invoking transcription services, or triggering automated remediation workflows).<a href="#section-1.1-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.1-1.3">
+            <p id="section-1.1-1.3.1">Keep receiving a preference separate from deciding whether to honor it.<a href="#section-1.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.1-2.4">
-            <p id="section-1.1-2.4.1">Allow binding of AI preferences to both signaling-layer artifacts (message bodies, header fields, event packages) and media-layer descriptions (SDP attributes, record routes, and telemetry streams).<a href="#section-1.1-2.4.1" class="pilcrow">¶</a></p>
-</li>
-        </ol>
+        </ul>
 </section>
 </div>
 <div id="scope">
@@ -1340,22 +1322,8 @@ svg {
         <h3 id="name-scope">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
         </h3>
-<p id="section-1.2-1">This document describes:<a href="#section-1.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-1.2-2.1">
-            <p id="section-1.2-2.1.1">A binding model that maps AIPREF vocabulary elements to SIP dialog state and SDP descriptions.<a href="#section-1.2-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-1.2-2.2">
-            <p id="section-1.2-2.2.1">A compact token and URI-based encoding carried in SIP header fields and bodies.<a href="#section-1.2-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-1.2-2.3">
-            <p id="section-1.2-2.3.1">Procedures for preference discovery, negotiation, and error handling across dialogs, subscriptions, and conferencing primitives.<a href="#section-1.2-2.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-1.2-2.4">
-            <p id="section-1.2-2.4.1">Operational recommendations for intermediaries, policy servers, and AI enforcement points.<a href="#section-1.2-2.4.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="section-1.2-3">This document does not standardize AI algorithms, privacy-preserving enforcement techniques, or the semantics of individual AIPREF vocabularies beyond referencing existing definitions in other working group documents such as <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span> and <span>[<a href="#I-D.ietf-aipref-attach" class="cite xref">I-D.ietf-aipref-attach</a>]</span>.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">The initial use case is the media sent by one endpoint in one SDP media description on a SIP call leg. The SIP/SDP mechanisms below describe how to convey a statement or its reference and associate it with the covered media. For this use case, the attachment is scoped to the sending endpoint's media, not to both directions of the media description or to all participants in the call.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">This document does not infer intent, define AI usage categories, establish consent or authorization, or specify how to enforce a preference. A successful SIP transaction is not acceptance of a preference. This document does not standardize a policy repository API, PASSporT attestations, or attachment to recordings or transcripts.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="requirements-language">
@@ -1376,19 +1344,22 @@ appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">�
       <h2 id="name-terminology">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
       </h2>
-<p id="section-2-1">The terminology defined in RFC3261, RFC3264, and the AIPREF framework documents applies. This document additionally uses the following conventions:<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-1">The SIP and SDP offer/answer terminology of <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span> and <span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span> applies. The terms Asset, Declaring Party, and Statement of Preference are used as in <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-2-2.1">
-          <p id="section-2-2.1.1"><strong>AI Preference Token (APT)</strong>: A compact, possibly signed representation of one or more AIPREF statements, retrievable via URI or carried inline.<a href="#section-2-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.1.1"><strong>Media Scope</strong>: The SIP call leg, the SDP media description, and the sending endpoint together identify the covered media. A media identification tag (MID; <span>[<a href="#RFC5888" class="cite xref">RFC5888</a>]</span>), when present, identifies the media description, not a participant or direction.<a href="#section-2-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-2.2">
-          <p id="section-2-2.2.1"><strong>Preference Attacher</strong>: The SIP entity that injects an APT into signaling or SDP (e.g., originating user agent, outbound proxy, or application server).<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.2.1"><strong>Preference Attachment</strong>: The association of a Statement of Preference with the content it covers. An attachment does not by itself establish the declaring party's authority or show that the recipient honored the statement.<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-2.3">
-          <p id="section-2-2.3.1"><strong>Preference Enforcement Point (PEP)</strong>: A network element or AI component that validates and enforces APT requirements prior to processing protected data.<a href="#section-2-2.3.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.3.1"><strong>AI Preference Token (APT)</strong>: A representation of one or more AIPREF statements that this binding can carry inline or reference. An APT does not define additional usage categories.<a href="#section-2-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-2.4">
-          <p id="section-2-2.4.1"><strong>Real-Time Preference Channel</strong>: Any mechanism that conveys updated APTs after a dialog is established (e.g., re-INVITE, UPDATE, INFO, SUBSCRIBE/NOTIFY pair).<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.4.1"><strong>Preference Attacher</strong>: The signaling entity that conveys a preference attachment. It can act on behalf of a declaring party without being that party.<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-2.5">
+          <p id="section-2-2.5.1"><strong>Preference Recipient</strong>: The entity that obtains the attachment and identifies the scope of the statement.<a href="#section-2-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1401,19 +1372,19 @@ appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">�
 <p id="section-3-1">The following requirements guide bindings for SIP and related RTC protocols:<a href="#section-3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3-2.1">
-          <p id="section-3-2.1.1"><strong>Visibility</strong>: APTs <span class="bcp14">SHOULD</span> be visible to the entities that are expected to enforce them, including downstream AI assistants. When hop-by-hop protection (e.g., TLS) is applied, intermediaries outside the trust domain <span class="bcp14">MUST NOT</span> rely on APTs they cannot validate.<a href="#section-3-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-3-2.1.1"><strong>Visibility</strong>: APTs <span class="bcp14">SHOULD</span> be available to their intended recipients. Hop-by-hop protection (e.g., TLS) does not establish the declaring party's identity across intermediary trust boundaries.<a href="#section-3-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.2">
           <p id="section-3-2.2.1"><strong>Integrity</strong>: APTs <span class="bcp14">SHOULD</span> be signed or integrity-protected when transported across untrusted proxies to prevent unauthorized downgrades.<a href="#section-3-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.3">
-          <p id="section-3-2.3.1"><strong>Idempotency</strong>: Repeated delivery of identical APTs <span class="bcp14">MUST NOT</span> cause state divergence. Implementations <span class="bcp14">MAY</span> treat the most recent valid APT as authoritative.<a href="#section-3-2.3.1" class="pilcrow">¶</a></p>
+          <p id="section-3-2.3.1"><strong>Idempotency</strong>: Repeated delivery of identical APTs <span class="bcp14">MUST NOT</span> cause state divergence. A replacement for a declaration does not replace another party's declaration or a declaration for another scope.<a href="#section-3-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.4">
           <p id="section-3-2.4.1"><strong>Granularity</strong>: Bindings <span class="bcp14">MUST</span> allow preferences scoped to dialogs, media sections, or individual features (e.g., telemetry streams, AI feature lists). APTs therefore include <code>target</code> metadata identifying the scope (dialog-id, media mid, or subscription identifier).<a href="#section-3-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.5">
-          <p id="section-3-2.5.1"><strong>Fallback</strong>: Endpoints that cannot satisfy received preferences <span class="bcp14">MUST</span> reject or redirect the request using standard SIP procedures (e.g., <code>488 Not Acceptable Here</code>) and <span class="bcp14">SHOULD</span> include diagnostic information.<a href="#section-3-2.5.1" class="pilcrow">¶</a></p>
+          <p id="section-3-2.5.1"><strong>Fallback</strong>: Absence of a recognized preference attachment does not change baseline call establishment and does not imply permission for any use.<a href="#section-3-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1429,8 +1400,8 @@ appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">�
         <div class="alignLeft art-text artwork" id="section-4-2.1">
 <pre>
   +----------------+   APT    +----------------+   APT    +----------------+
-  | Preference     |---------&gt;| SIP / SDP      |---------&gt;| Enforcement    |
-  | Originator     |          | Binding        |          | Point / AI     |
+  | Preference     |---------&gt;| SIP / SDP      |---------&gt;| Preference     |
+  | Originator     |          | Binding        |          | Recipient      |
   +----------------+          +----------------+          +----------------+
            ^                         |                            |
            | Publish / Fetch         | Dialog signaling           | Media / Data
@@ -1438,7 +1409,7 @@ appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">�
 </pre>
 </div>
 <figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
-<a href="#name-apt-flow-from-originator-th" class="selfRef">APT flow from originator through SIP/SDP binding to enforcement</a>
+<a href="#name-apt-flow-from-originator-th" class="selfRef">APT flow from originator through SIP/SDP binding to recipient</a>
         </figcaption></figure>
 </div>
 <ol start="1" type="1" class="normal type-1" id="section-4-3">
@@ -1449,7 +1420,7 @@ appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">�
           <p id="section-4-3.2.1">The preference attacher embeds the token using one or more bindings defined in this document.<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-4-3.3">
-          <p id="section-4-3.3.1">Enforcement points inside AI workloads retrieve, validate, and apply the referenced constraints before consuming protected data.<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.3.1">A preference recipient retrieves the statement if needed and identifies the content it covers. The processor decides separately how to use the statement.<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 <p id="section-4-4">Bindings <span class="bcp14">MUST</span> reference the same canonical APT identifier when expressing preferences across signaling and media layers to avoid ambiguity. <a href="#fig-layer-binding" class="auto internal xref">Figure 2</a> shows how dialog-scoped and media-scoped bindings share one APT identity.<a href="#section-4-4" class="pilcrow">¶</a></p>
@@ -1510,16 +1481,16 @@ pref-param = ("scope" EQUAL token) /
 <figure id="figure-3">
             <div class="alignLeft art-text artwork" id="section-5.1.1-2.1">
 <pre>
-  UAC                         Proxy / AS                      UAS / PEP
+   UAC                         Proxy / AS                      UAS / Recipient
    |                              |                              |
    |------- INVITE AI-Pref ------&gt;|------ INVITE AI-Pref -------&gt;|
    |       (scope=dialog)         |                              |
    |                              |&lt;----- 183/200 AI-Pref -------|
    |&lt;------ 183/200 AI-Pref ------|      (domain policies)       |
    |                              |                              |
-   |------------- ACK / PRACK (echo accepted APT ids) ----------&gt;|
+   |------------- ACK / PRACK (normal SIP procedures) ----------&gt;|
    |                              |                              |
-   |======= early / confirmed media + AI enforcement ============|
+   |================= early / confirmed media ===================|
    |                              |                              |
    |------ UPDATE AI-Pref -------&gt;|------ UPDATE AI-Pref -------&gt;|
    |  (e.g., enable transcription |                              |
@@ -1536,10 +1507,10 @@ pref-param = ("scope" EQUAL token) /
               <p id="section-5.1.1-3.1.1"><strong>Initial INVITE</strong>: The originating user agent client (UAC) <span class="bcp14">SHOULD</span> include an <code>AI-Pref</code> header referencing all preferences that govern AI handling of dialog metadata or media diagnostics. The header <span class="bcp14">MAY</span> appear multiple times when different scopes are advertised (e.g., <code>scope=dialog</code>, <code>scope=media</code>).<a href="#section-5.1.1-3.1.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-5.1.1-3.2">
-              <p id="section-5.1.1-3.2.1"><strong>Provisional Responses</strong>: Proxies and user agent servers (UAS) <span class="bcp14">MAY</span> add <code>AI-Pref</code> headers to responses in order to enumerate additional policies that downstream AI components <span class="bcp14">MUST</span> accept before the session is confirmed.<a href="#section-5.1.1-3.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.1-3.2.1"><strong>Provisional Responses</strong>: Proxies and user agent servers (UAS) <span class="bcp14">MAY</span> add <code>AI-Pref</code> headers to convey additional statements. These statements do not change the SIP confirmation procedures.<a href="#section-5.1.1-3.2.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-5.1.1-3.3">
-              <p id="section-5.1.1-3.3.1"><strong>ACK and PRACK</strong>: These messages <span class="bcp14">MUST</span> echo the latest accepted <code>AI-Pref</code> identifiers when the UAS requires confirmation. Absence of <code>AI-Pref</code> in ACK implies acceptance of the most recent set.<a href="#section-5.1.1-3.3.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.1-3.3.1"><strong>ACK and PRACK</strong>: A normal SIP acknowledgment does not confirm support for, receipt of, or a commitment to honor an AI usage preference. Absence of <code>AI-Pref</code> in an acknowledgment does not imply acceptance.<a href="#section-5.1.1-3.3.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-5.1.1-3.4">
               <p id="section-5.1.1-3.4.1"><strong>Mid-Dialog Updates</strong>: Re-INVITE and UPDATE requests <span class="bcp14">MUST</span> include <code>AI-Pref</code> whenever the preference scope of any media stream is modified. This allows AI systems that adapt encoders, perform transcription, or modify layouts to obey updated constraints.<a href="#section-5.1.1-3.4.1" class="pilcrow">¶</a></p>
@@ -1577,13 +1548,10 @@ pref-param = ("scope" EQUAL token) /
           </h4>
 <ul class="normal">
 <li class="normal" id="section-5.1.3-1.1">
-              <p id="section-5.1.3-1.1.1">If a UAS cannot comply with mandatory preferences, it <span class="bcp14">SHOULD</span> reply with <code>488 Not Acceptable Here</code> and include a <code>Warning</code> header value of <code>399 aipref "Preference unsupported"</code>.<a href="#section-5.1.3-1.1.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.3-1.1.1">An unsupported attachment or a reference that cannot be verified provides no usable preference for the indicated scope. This binding does not require rejecting the call on that basis.<a href="#section-5.1.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.1.3-1.2">
-              <p id="section-5.1.3-1.2.1">When integrity verification fails, the recipient <span class="bcp14">SHOULD</span> respond with <code>403 Forbidden</code> and <span class="bcp14">MAY</span> include diagnostic details in a <code>Reason</code> header referencing <code>AI-Integrity-Failure</code>.<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-5.1.3-1.3">
-              <p id="section-5.1.3-1.3.1">Gateways that strip <code>AI-Pref</code> <span class="bcp14">MUST</span> insert a <code>History-Info</code> entry explaining the removal so downstream entities understand why enforcement data is missing.<a href="#section-5.1.3-1.3.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.3-1.2.1">Gateways that strip <code>AI-Pref</code> <span class="bcp14">MUST</span> insert a <code>History-Info</code> entry explaining the removal so downstream entities understand why enforcement data is missing.<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1614,7 +1582,7 @@ pref-param = ("scope" EQUAL token) /
 <p id="section-6.1-2"><code>
 a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 </code><a href="#section-6.1-2" class="pilcrow">¶</a></p>
-<p id="section-6.1-3">Valid scopes include <code>session</code>, <code>group</code>, and <code>mid</code>. Parameters align with the AI Pref vocabulary, for example:<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-3">Valid scopes include <code>session</code>, <code>group</code>, and <code>mid</code>. The following parameters illustrate binding metadata, not categories or grants defined by the AIPREF vocabulary:<a href="#section-6.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.1-4.1">
             <p id="section-6.1-4.1.1"><code>features=media-metrics,rtcp-xr</code><a href="#section-6.1-4.1.1" class="pilcrow">¶</a></p>
@@ -1626,7 +1594,7 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
             <p id="section-6.1-4.3.1"><code>export=aggregated-only</code><a href="#section-6.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.1-5">Endpoints <span class="bcp14">MUST</span> ensure that SDP attributes remain consistent with SIP-level <code>AI-Pref</code> headers. If SDP renegotiation removes an attribute, the corresponding AI processing <span class="bcp14">MUST</span> stop or transition to the remaining allowed scope.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
+<p id="section-6.1-5">Endpoints <span class="bcp14">MUST</span> ensure that SDP attributes remain consistent with SIP-level <code>AI-Pref</code> headers when both are used. In the initial media-scoped use case, an endpoint's statement concerns the media it sends. If a successful SDP renegotiation removes an attribute, that SDP attachment is no longer present for the updated media scope. Its removal does not imply permission or erase statements received through other applicable mechanisms.<a href="#section-6.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rtp-control-and-telemetry">
@@ -1665,47 +1633,8 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
         <h3 id="name-conflict-resolution">
 <a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-conflict-resolution" class="section-name selfRef">Conflict Resolution</a>
         </h3>
-<p id="section-7.3-1">{#conflict-resolution}<a href="#section-7.3-1" class="pilcrow">¶</a></p>
-<p id="section-7.3-2">When multiple APTs apply to the same resource, the following precedence rules apply unless a policy repository states otherwise:<a href="#section-7.3-2" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-7.3-3">
-<li id="section-7.3-3.1">
-            <p id="section-7.3-3.1.1">User-specific preferences override domain defaults.<a href="#section-7.3-3.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="section-7.3-3.2">
-            <p id="section-7.3-3.2.1">Domain-level regulatory requirements override individual relaxations.<a href="#section-7.3-3.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="section-7.3-3.3">
-            <p id="section-7.3-3.3.1">The most restrictive constraint wins when two preferences conflict on the same vocabulary key.<a href="#section-7.3-3.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ol>
-<p id="section-7.3-4"><a href="#fig-conflict-precedence" class="auto internal xref">Figure 4</a> summarizes the default evaluation order.<a href="#section-7.3-4" class="pilcrow">¶</a></p>
-<span id="name-default-apt-conflict-resolu"></span><div id="fig-conflict-precedence">
-<figure id="figure-4">
-          <div class="alignLeft art-text artwork" id="section-7.3-5.1">
-<pre>
-  Incoming APTs for same target
-              |
-              v
-  +---------------------------+
-  | Regulatory / domain MUST  |  -- overrides weaker relaxations
-  +-------------+-------------+
-                |
-                v
-  +---------------------------+
-  | User-specific preferences |  -- override ordinary domain defaults
-  +-------------+-------------+
-                |
-                v
-  +---------------------------+
-  | Strictest-wins on same key|  -- final effective constraint
-  +---------------------------+
-</pre>
-</div>
-<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
-<a href="#name-default-apt-conflict-resolu" class="selfRef">Default APT conflict-resolution precedence</a>
-          </figcaption></figure>
-</div>
-<p id="section-7.3-6">Endpoints <span class="bcp14">MAY</span> advertise their conflict-resolution policy through the <code>policy</code> parameter inside <code>AI-Pref</code> headers (e.g., <code>policy=strictest-wins</code>).<a href="#section-7.3-6" class="pilcrow">¶</a></p>
+<p id="section-7.3-1">First determine which statements apply to the same asset. Statements about opposite media directions, different media descriptions, or different call legs are not combined merely because they occur in the same conversation. Copies of the same declaration are not independent statements.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+<p id="section-7.3-2">When more than one independent statement applies to the same asset and usage category, combine them using the applicable rules in <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>. An unspecified preference is unknown, not an indication that the use is allowed. The binding adds no precedence between usage categories, declaring parties, or sources of local policy. It does not determine whether a use is authorized or whether the recipient must honor a statement.<a href="#section-7.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1792,25 +1721,13 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
               <p id="section-9.1.2-3.1.1">Distinguish between AI‑assisted user features (e.g., live transcription) and model‑building uses (e.g., training).<a href="#section-9.1.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-9.1.2-3.2">
-              <p id="section-9.1.2-3.2.1">Avoid treating a single preference (e.g., <code>ai-input=n</code>) as a blanket prohibition on all automated processing.<a href="#section-9.1.2-3.2.1" class="pilcrow">¶</a></p>
+              <p id="section-9.1.2-3.2.1">Avoid treating a single preference (e.g., <code>train-ai=n</code>) as a blanket prohibition on all automated processing.<a href="#section-9.1.2-3.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-9.1.2-3.3">
               <p id="section-9.1.2-3.3.1">Provide clear documentation on how preferences interact with accessibility features.<a href="#section-9.1.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-9.1.2-4">Preference categories defined in AIPREF vocabulary drafts (e.g., <code>search</code>, <code>ai-input</code>, <code>ai-train</code> / <code>train-ai</code>) <span class="bcp14">SHOULD</span> be interpreted narrowly and consistently. Category triggering <span class="bcp14">MUST</span> be based on observed processing behavior, not on product labels or marketing terms. In particular:<a href="#section-9.1.2-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-9.1.2-5.1">
-              <p id="section-9.1.2-5.1.1">Presentation of indexed session artifacts with links or short excerpts that direct participants to the source (for example, meeting-search hit lists) is evaluated under <code>search</code> when that vocabulary applies.<a href="#section-9.1.2-5.1.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-9.1.2-5.2">
-              <p id="section-9.1.2-5.2.1">Using retrieved session content as grounding or context for generated answers triggers the applicable inference/use category in addition to any <code>search</code> trigger.<a href="#section-9.1.2-5.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-9.1.2-5.3">
-              <p id="section-9.1.2-5.3.1">Updating model weights or other long-term model state from session content, interaction logs, or derived embeddings triggers <code>train-ai</code> (or a more specific training category when present).<a href="#section-9.1.2-5.3.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
-<p id="section-9.1.2-6">When multiple categories are triggered, implementations <span class="bcp14">MUST</span> evaluate declared preferences for each triggered category and resolve conflicts using the precedence rules in <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a>. Appendix A provides a non-normative decision tree and edge-case matrix for classification consistency.<a href="#section-9.1.2-6" class="pilcrow">¶</a></p>
+<p id="section-9.1.2-4">Interpret usage categories using <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>. The same-asset combination rules in <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a> do not classify an operation, introduce an accessibility exception, or turn a training preference into a decision about other uses. Appendix A illustrates what preference information reaches the recipient and which media it covers.<a href="#section-9.1.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="transparency-to-participants">
@@ -1838,7 +1755,7 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
           <h4 id="name-intermediary-handling-and-p">
 <a href="#section-9.1.4" class="section-number selfRef">9.1.4. </a><a href="#name-intermediary-handling-and-p" class="section-name selfRef">Intermediary Handling and Privacy Leakage</a>
           </h4>
-<p id="section-9.1.4-1">Signaling AI‑usage preferences at the session layer may inadvertently reveal information about user intent, content sensitivity, or organizational policy. For example, a preference of <code>ai-train=n</code> may imply that the content is proprietary or confidential.<a href="#section-9.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-9.1.4-1">Signaling AI usage preferences at the session layer may inadvertently reveal information about user preferences or organizational policy. For example, a preference of <code>train-ai=n</code> may indicate that the content is proprietary or confidential.<a href="#section-9.1.4-1" class="pilcrow">¶</a></p>
 <p id="section-9.1.4-2">To mitigate this:<a href="#section-9.1.4-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.1.4-3.1">
@@ -1873,7 +1790,7 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
               <p id="section-9.1.5-2.4.1">research uses permitted by local law.<a href="#section-9.1.5-2.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-9.1.5-3">Where preferences do apply to stored recordings, systems <span class="bcp14">SHOULD</span> preserve the preferences alongside the stored media, consistent with the behavior defined in <span>[<a href="#I-D.ietf-aipref-attach" class="cite xref">I-D.ietf-aipref-attach</a>]</span> for HTTP representations.<a href="#section-9.1.5-3" class="pilcrow">¶</a></p>
+<p id="section-9.1.5-3">This document does not specify how a preference is associated with a stored recording. Where a preference is associated with a recording served over HTTP, <span>[<a href="#I-D.ietf-aipref-attach" class="cite xref">I-D.ietf-aipref-attach</a>]</span> defines a mechanism for conveying it with the HTTP representation.<a href="#section-9.1.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="avoiding-platformlevel-overreach">
@@ -1976,7 +1893,7 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="section-11-1">This work is informed by discussions within the AIPREF working group, including contributions on network privacy controls and media quality automation. Related vocabulary-boundary discussions (including search versus training overlap) also informed Appendix A.<a href="#section-11-1" class="pilcrow">¶</a></p>
+<p id="section-11-1">This work is informed by AIPREF and SIPCORE discussions, including feedback on when SIP signaling adds value beyond application configuration.<a href="#section-11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
@@ -1990,6 +1907,10 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 <a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.ietf-aipref-vocab">[I-D.ietf-aipref-vocab]</dt>
+        <dd>
+<span class="refAuthor">Keller, P.</span> and <span class="refAuthor">M. Thomson</span>, <span class="refTitle">"A Vocabulary For Expressing AI Usage Preferences"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-aipref-vocab-08</span>, <time datetime="2026-09-13" class="refDate">13 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-08">https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-08</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -2031,10 +1952,6 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
         <dd>
 <span class="refAuthor">Illyes, G.</span> and <span class="refAuthor">M. Thomson</span>, <span class="refTitle">"Associating AI Usage Preferences with Content in HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-aipref-attach-05</span>, <time datetime="2026-08-18" class="refDate">18 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-aipref-attach-05">https://datatracker.ietf.org/doc/html/draft-ietf-aipref-attach-05</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.ietf-aipref-vocab">[I-D.ietf-aipref-vocab]</dt>
-        <dd>
-<span class="refAuthor">Keller, P.</span> and <span class="refAuthor">M. Thomson</span>, <span class="refTitle">"A Vocabulary For Expressing AI Usage Preferences"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-aipref-vocab-08</span>, <time datetime="2026-09-13" class="refDate">13 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-08">https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-08</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC3265">[RFC3265]</dt>
         <dd>
 <span class="refAuthor">Roach, A. B.</span>, <span class="refTitle">"Session Initiation Protocol (SIP)-Specific Event Notification"</span>, <span class="seriesInfo">RFC 3265</span>, <span class="seriesInfo">DOI 10.17487/RFC3265</span>, <time datetime="2002-07" class="refDate">July 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3265">https://www.rfc-editor.org/rfc/rfc3265</a>&gt;</span>. </dd>
@@ -2042,6 +1959,10 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 <dt id="RFC4566">[RFC4566]</dt>
         <dd>
 <span class="refAuthor">Handley, M.</span>, <span class="refAuthor">Jacobson, V.</span>, and <span class="refAuthor">C. Perkins</span>, <span class="refTitle">"SDP: Session Description Protocol"</span>, <span class="seriesInfo">RFC 4566</span>, <span class="seriesInfo">DOI 10.17487/RFC4566</span>, <time datetime="2006-07" class="refDate">July 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4566">https://www.rfc-editor.org/rfc/rfc4566</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5888">[RFC5888]</dt>
+        <dd>
+<span class="refAuthor">Camarillo, G.</span> and <span class="refAuthor">H. Schulzrinne</span>, <span class="refTitle">"The Session Description Protocol (SDP) Grouping Framework"</span>, <span class="seriesInfo">RFC 5888</span>, <span class="seriesInfo">DOI 10.17487/RFC5888</span>, <time datetime="2010-06" class="refDate">June 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5888">https://www.rfc-editor.org/rfc/rfc5888</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7587">[RFC7587]</dt>
         <dd>
@@ -2056,266 +1977,40 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 </div>
 </section>
 </div>
-<div id="category-trigger-decision-tree-and-edge-case-matrix">
+<div id="worked-attachment-examples">
 <section id="appendix-A">
-      <h2 id="name-category-trigger-decision-t">
-<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-category-trigger-decision-t" class="section-name selfRef">Category Trigger Decision Tree and Edge-Case Matrix</a>
+      <h2 id="name-worked-attachment-examples">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-worked-attachment-examples" class="section-name selfRef">Worked Attachment Examples</a>
       </h2>
-<p id="appendix-A-1">This appendix is non-normative. It helps implementers determine which AIPREF categories are triggered by observed behavior in real-time systems, then evaluate preferences for all triggered categories. It complements WG vocabulary discussion on <code>search</code> / <code>train-ai</code> boundary cases.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<div id="decision-tree">
+<p id="appendix-A-1">This appendix is non-normative. The examples show which statement a recipient can associate with which media; they do not define usage categories or determine whether processing can proceed.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="when-signaling-adds-value">
 <section id="appendix-A.1">
-        <h3 id="name-decision-tree">
-<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-decision-tree" class="section-name selfRef">Decision Tree</a>
+        <h3 id="name-when-signaling-adds-value">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-when-signaling-adds-value" class="section-name selfRef">When Signaling Adds Value</a>
         </h3>
-<p id="appendix-A.1-1"><a href="#fig-category-trigger" class="auto internal xref">Figure 5</a> summarizes the behavior-based trigger flow; the numbered steps below match the diagram.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<span id="name-non-normative-category-trig"></span><div id="fig-category-trigger">
-<figure id="figure-5">
-          <div class="alignLeft art-text artwork" id="appendix-A.1-2.1">
-<pre>
-  Observe operation on content
-              |
-              +-- links / snippets to source? ---- yes --&gt; trigger search
-              |
-              +-- used as grounding for generation? -- yes --&gt; trigger inference/use
-              |
-              +-- updates model weights / long-term
-              |   model state? -------------------- yes --&gt; trigger train-ai
-              |
-              v
-  Evaluate preference for EACH triggered category
-              |
-              +-- conflicting outcomes? -- yes --&gt; Conflict Resolution
-              |
-              v
-         Effective result (allowed / disallowed / unknown)
-</pre>
-</div>
-<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
-<a href="#name-non-normative-category-trig" class="selfRef">Non-normative category trigger decision flow</a>
-          </figcaption></figure>
-</div>
-<ol start="1" type="1" class="normal type-1" id="appendix-A.1-3">
-<li id="appendix-A.1-3.1">
-            <p id="appendix-A.1-3.1.1">Identify the operation performed on content:<a href="#appendix-A.1-3.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-A.1-3.1.2.1">
-                <p id="appendix-A.1-3.1.2.1.1">Acquisition only (capture/store without a use decision)<a href="#appendix-A.1-3.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="appendix-A.1-3.1.2.2">
-                <p id="appendix-A.1-3.1.2.2.1">Retrieval, indexing, or ranking for search presentation<a href="#appendix-A.1-3.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="appendix-A.1-3.1.2.3">
-                <p id="appendix-A.1-3.1.2.3.1">Grounding or context injection for generated output<a href="#appendix-A.1-3.1.2.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="appendix-A.1-3.1.2.4">
-                <p id="appendix-A.1-3.1.2.4.1">Model update or parameter adaptation<a href="#appendix-A.1-3.1.2.4.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-</li>
-          <li id="appendix-A.1-3.2">
-            <p id="appendix-A.1-3.2.1">If the operation directs users to source locations via links and associated search content, trigger <code>search</code>.<a href="#appendix-A.1-3.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="appendix-A.1-3.3">
-            <p id="appendix-A.1-3.3.1">If content is used as grounding or context to generate answers, trigger the applicable inference/use category.<a href="#appendix-A.1-3.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="appendix-A.1-3.4">
-            <p id="appendix-A.1-3.4.1">If the operation updates model weights or long-term model state, trigger <code>train-ai</code> (or a more specific training category if present).<a href="#appendix-A.1-3.4.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="appendix-A.1-3.5">
-            <p id="appendix-A.1-3.5.1">Evaluate declared preference values (<code>allowed</code>, <code>disallowed</code>, <code>unknown</code>) for every triggered category.<a href="#appendix-A.1-3.5.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="appendix-A.1-3.6">
-            <p id="appendix-A.1-3.6.1">If outcomes differ across triggered categories, apply the combination and specificity rules in <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a> (strictest-wins unless a stated policy says otherwise).<a href="#appendix-A.1-3.6.1" class="pilcrow">¶</a></p>
-</li>
-        </ol>
-<p id="appendix-A.1-4">Category trigger is behavior-based, not keyword-based. Labels in signaling artifacts are inputs to evaluation; triggering reflects what the system actually does with content.<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-1">An enterprise caller uses a SIP endpoint to call a partner's contact center. The contact center generates a call summary and may separately use incoming audio to train a model. The caller has indicated <code>train-ai=n</code> for the audio they send. The caller's local setting is not visible to the contact center, and the systems do not share an application interface for conveying it. An attachment in the SDP offer can associate the statement with the caller's outgoing audio when the receiving system identifies that media. The training preference does not authorize or prohibit the summary.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="worked-examples">
+<div id="media-scope-and-updates">
 <section id="appendix-A.2">
-        <h3 id="name-worked-examples">
-<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-worked-examples" class="section-name selfRef">Worked Examples</a>
+        <h3 id="name-media-scope-and-updates">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-media-scope-and-updates" class="section-name selfRef">Media Scope and Updates</a>
         </h3>
-<div id="example-a-search-snippet-only">
-<section id="appendix-A.2.1">
-          <h4 id="name-example-a-search-snippet-on">
-<a href="#appendix-A.2.1" class="section-number selfRef">A.2.1. </a><a href="#name-example-a-search-snippet-on" class="section-name selfRef">Example A: Search Snippet Only</a>
-          </h4>
 <ul class="normal">
-<li class="normal" id="appendix-A.2.1-1.1">
-              <p id="appendix-A.2.1-1.1.1">Behavior: index and retrieve recorded-session hits; show links or short snippets; no grounding; no model update<a href="#appendix-A.2.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-A.2-1.1">
+            <p id="appendix-A.2-1.1.1"><strong>Audio and video:</strong> The caller attaches <code>train-ai=n</code> to the audio it sends. No preference is implied for the caller's video or for audio sent by the remote endpoint, even if the audio description is bidirectional.<a href="#appendix-A.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="appendix-A.2.1-1.2">
-              <p id="appendix-A.2.1-1.2.1">Triggered categories: <code>search</code><a href="#appendix-A.2.1-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.2-1.2">
+            <p id="appendix-A.2-1.2.1"><strong>Mid-call update:</strong> A successful offer/answer exchange withdraws the caller's SDP attachment for that audio. The updated SDP supplies no training preference for that scope. It supplies neither permission nor a replacement for any other applicable statement. A failed offer/answer exchange does not establish the proposed replacement.<a href="#appendix-A.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="appendix-A.2.1-1.3">
-              <p id="appendix-A.2.1-1.3.1">Notes: if snippets remain within search presentation behavior, no <code>train-ai</code> trigger occurs<a href="#appendix-A.2.1-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.2-1.3">
+            <p id="appendix-A.2-1.3.1"><strong>Legacy endpoint:</strong> An endpoint that does not recognize the attribute can complete the call. A successful SIP response or ACK does not show that the endpoint understood, accepted, or honored the preference.<a href="#appendix-A.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          </ul>
-</section>
-</div>
-<div id="example-b-search-plus-grounded-answer">
-<section id="appendix-A.2.2">
-          <h4 id="name-example-b-search-plus-groun">
-<a href="#appendix-A.2.2" class="section-number selfRef">A.2.2. </a><a href="#name-example-b-search-plus-groun" class="section-name selfRef">Example B: Search Plus Grounded Answer</a>
-          </h4>
-<ul class="normal">
-<li class="normal" id="appendix-A.2.2-1.1">
-              <p id="appendix-A.2.2-1.1.1">Behavior: retrieve session sources, then generate an assistant answer with grounded context and citations<a href="#appendix-A.2.2-1.1.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.2-1.4">
+            <p id="appendix-A.2-1.4.1"><strong>Multiple statements:</strong> If two independent statements demonstrably apply to the same outgoing audio, apply <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a> to each relevant category. Do not combine them with a statement for the other endpoint's audio solely because they share a call leg.<a href="#appendix-A.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="appendix-A.2.2-1.2">
-              <p id="appendix-A.2.2-1.2.1">Triggered categories: <code>search</code> plus the applicable inference/use category<a href="#appendix-A.2.2-1.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="appendix-A.2.2-1.3">
-              <p id="appendix-A.2.2-1.3.1">Notes: primary overlap case; both preferences must be evaluated<a href="#appendix-A.2.2-1.3.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
-</section>
-</div>
-<div id="example-c-search-plus-continuous-learning">
-<section id="appendix-A.2.3">
-          <h4 id="name-example-c-search-plus-conti">
-<a href="#appendix-A.2.3" class="section-number selfRef">A.2.3. </a><a href="#name-example-c-search-plus-conti" class="section-name selfRef">Example C: Search Plus Continuous Learning</a>
-          </h4>
-<ul class="normal">
-<li class="normal" id="appendix-A.2.3-1.1">
-              <p id="appendix-A.2.3-1.1.1">Behavior: ranking or recommendation model updated from interaction logs derived from session content usage<a href="#appendix-A.2.3-1.1.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="appendix-A.2.3-1.2">
-              <p id="appendix-A.2.3-1.2.1">Triggered categories: <code>search</code> plus <code>train-ai</code><a href="#appendix-A.2.3-1.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="appendix-A.2.3-1.3">
-              <p id="appendix-A.2.3-1.3.1">Notes: stress case for precedence when <code>search</code> is allowed but <code>train-ai</code> is disallowed<a href="#appendix-A.2.3-1.3.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
-</section>
-</div>
-</section>
-</div>
-<div id="edge-case-matrix">
-<section id="appendix-A.3">
-        <h3 id="name-edge-case-matrix">
-<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-edge-case-matrix" class="section-name selfRef">Edge-Case Matrix</a>
-        </h3>
-<p id="appendix-A.3-1">The following representative scenarios use expected effective results of Allowed, Disallowed, or Unknown. Ambiguity notes flag cases where current vocabulary text may not yet yield a stable interpretation across reviewers.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
-<table class="center" id="table-1">
-          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
-<thead>
-            <tr>
-              <th class="text-left" rowspan="1" colspan="1">ID</th>
-              <th class="text-left" rowspan="1" colspan="1">Input source</th>
-              <th class="text-left" rowspan="1" colspan="1">Processing stage</th>
-              <th class="text-left" rowspan="1" colspan="1">Output behavior</th>
-              <th class="text-left" rowspan="1" colspan="1">Categories triggered</th>
-              <th class="text-left" rowspan="1" colspan="1">Declared preferences (example)</th>
-              <th class="text-left" rowspan="1" colspan="1">Expected effective result</th>
-              <th class="text-left" rowspan="1" colspan="1">Rationale / ambiguity</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-1</td>
-              <td class="text-left" rowspan="1" colspan="1">Stored session / hybrid</td>
-              <td class="text-left" rowspan="1" colspan="1">indexing + retrieval</td>
-              <td class="text-left" rowspan="1" colspan="1">link or snippet only</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search=y</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Allowed</td>
-              <td class="text-left" rowspan="1" colspan="1">Classic search presentation; no training or generation</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-2</td>
-              <td class="text-left" rowspan="1" colspan="1">Stored session / hybrid</td>
-              <td class="text-left" rowspan="1" colspan="1">retrieval + grounding + generation</td>
-              <td class="text-left" rowspan="1" colspan="1">generated answer with citations</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search</code> + inference/use</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search=y</code>, inference=<code>n</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Disallowed</td>
-              <td class="text-left" rowspan="1" colspan="1">Grounded generation is blocked even if search is allowed</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-3</td>
-              <td class="text-left" rowspan="1" colspan="1">Interaction logs from crawler- or user-sourced sessions</td>
-              <td class="text-left" rowspan="1" colspan="1">ranking model update</td>
-              <td class="text-left" rowspan="1" colspan="1">ranking scores only</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search</code> + <code>train-ai</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search=y</code>, <code>train-ai=n</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Disallowed</td>
-              <td class="text-left" rowspan="1" colspan="1">Continuous learning triggers training category; strictest-wins</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-4</td>
-              <td class="text-left" rowspan="1" colspan="1">User-supplied prompt plus crawler-sourced context</td>
-              <td class="text-left" rowspan="1" colspan="1">grounding + generation</td>
-              <td class="text-left" rowspan="1" colspan="1">generated answer</td>
-              <td class="text-left" rowspan="1" colspan="1">inference/use (+ <code>search</code> if retrieval UI present)</td>
-              <td class="text-left" rowspan="1" colspan="1">inference=<code>n</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Disallowed</td>
-              <td class="text-left" rowspan="1" colspan="1">Hybrid input does not waive inference preference on retrieved context</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-5</td>
-              <td class="text-left" rowspan="1" colspan="1">Crawler-sourced corpus</td>
-              <td class="text-left" rowspan="1" colspan="1">test-time adaptation</td>
-              <td class="text-left" rowspan="1" colspan="1">adapted model outputs</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>train-ai</code> (or adaptation-specific category)</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>train-ai=n</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Disallowed / Unknown</td>
-              <td class="text-left" rowspan="1" colspan="1">Under-specified if adaptation is not clearly "model update" in vocabulary text</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-6</td>
-              <td class="text-left" rowspan="1" colspan="1">Session content</td>
-              <td class="text-left" rowspan="1" colspan="1">embedding cache for RAG</td>
-              <td class="text-left" rowspan="1" colspan="1">cached vectors used later for retrieval</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search</code> and/or <code>train-ai</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">
-                <code>search=y</code>, <code>train-ai=n</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">Unknown</td>
-              <td class="text-left" rowspan="1" colspan="1">Ambiguity: embedding cache may be treated as search-internal processing or as lasting derived state</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-7</td>
-              <td class="text-left" rowspan="1" colspan="1">Live or recorded media</td>
-              <td class="text-left" rowspan="1" colspan="1">accessibility transform of excerpts</td>
-              <td class="text-left" rowspan="1" colspan="1">captions / transformed snippets</td>
-              <td class="text-left" rowspan="1" colspan="1">typically neither <code>search</code> nor <code>train-ai</code> alone</td>
-              <td class="text-left" rowspan="1" colspan="1">accessibility allowed by policy</td>
-              <td class="text-left" rowspan="1" colspan="1">Allowed</td>
-              <td class="text-left" rowspan="1" colspan="1">Beneficial accessibility processing <span class="bcp14">SHOULD</span> remain available; see privacy considerations</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">EC-8</td>
-              <td class="text-left" rowspan="1" colspan="1">Dialog telemetry</td>
-              <td class="text-left" rowspan="1" colspan="1">media-metrics feature under APT scope</td>
-              <td class="text-left" rowspan="1" colspan="1">QoE analytics only</td>
-              <td class="text-left" rowspan="1" colspan="1">scoped by APT <code>features</code>
-</td>
-              <td class="text-left" rowspan="1" colspan="1">APT forbids export beyond aggregated metrics</td>
-              <td class="text-left" rowspan="1" colspan="1">Allowed only within APT</td>
-              <td class="text-left" rowspan="1" colspan="1">Binding-scoped example: enforce APT granularity rather than vocabulary overlap</td>
-            </tr>
-          </tbody>
-        </table>
-<p id="appendix-A.3-3">Independent reviewers <span class="bcp14">SHOULD</span> be able to classify EC-1 through EC-4 and EC-7 consistently using the decision tree above. EC-5 and EC-6 remain explicitly tied to open vocabulary-boundary discussion and <span class="bcp14">SHOULD</span> be marked Unknown until the base AIPREF definitions stabilize.<a href="#appendix-A.3-3" class="pilcrow">¶</a></p>
+        </ul>
 </section>
 </div>
 </section>
