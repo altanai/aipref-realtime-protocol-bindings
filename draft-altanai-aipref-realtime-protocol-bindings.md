@@ -376,15 +376,27 @@ If one application controls both the call and its AI features, its configuration
 
 Alice calls Bob over a direct SIP leg using TLS for signaling. She
 attaches a preference to the audio she sends. The offer contains
-bidirectional audio and video. Assume Bob can retrieve the APT
-identified by `p1` over authenticated HTTPS. The APT expresses
-`train-ai=n` using the AIPREF vocabulary {{I-D.ietf-aipref-vocab}}.
+bidirectional audio and video. Assume Bob can retrieve version 1
+of the APT identified by `apt-42` over authenticated HTTPS. The APT
+expresses `train-ai=n` using the AIPREF vocabulary
+{{I-D.ietf-aipref-vocab}}. The JSON below is an illustrative decoded
+view of the object.
 
-**1. INVITE.** Alice sends an `AI-Pref` header that references `p1`.
-The `a=aipref` attribute under the audio `m=` line binds the same
-identifier to the media description labeled `audio`. Bob associates
-the statement with audio sent by Alice on this leg. Alice's video
-and Bob's audio are outside that scope.
+~~~
+{
+  "id": "apt-42",
+  "version": 1,
+  "target": { "mid": "audio", "sender": "offerer" },
+  "preferences": { "train-ai": "n" }
+}
+~~~
+
+**1. INVITE.** Alice sends an `AI-Pref` header that references
+`apt-42`. The `a=aipref` attribute under the audio `m=` line binds
+the same identifier to the media description labeled `audio`. Bob
+uses the call leg, the media description, and the sender to identify
+Alice's outgoing audio. Alice's video and Bob's audio are outside
+that scope.
 
 ~~~
 INVITE sips:bob@192.0.2.20:5061 SIP/2.0
@@ -395,9 +407,10 @@ To: Bob <sips:bob@example.net>
 Call-ID: example-1@192.0.2.10
 CSeq: 1 INVITE
 Contact: <sips:alice@192.0.2.10:5061>
-AI-Pref: p1;scope=media;uri=<https://prefs.example.com/p1>
+AI-Pref: apt-42;scope=media;version=1;
+ uri=<https://prefs.example.com/apt-42/v1>
 Content-Type: application/sdp
-Content-Length: 213
+Content-Length: 217
 
 v=0
 o=alice 1000 1 IN IP4 192.0.2.10
@@ -407,7 +420,7 @@ t=0 0
 m=audio 40000 RTP/AVP 0
 a=mid:audio
 a=sendrecv
-a=aipref:mid p1
+a=aipref:mid apt-42
 m=video 40002 RTP/AVP 96
 a=mid:video
 a=sendrecv
