@@ -1048,7 +1048,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Bisht</td>
-<td class="center">Expires 13 June 2027</td>
+<td class="center">Expires 14 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-altanai-aipref-realtime-protocol-bindings-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-10" class="published">10 December 2026</time>
+<time datetime="2026-12-11" class="published">11 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-13">13 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1116,7 +1116,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 13 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1281,7 +1281,10 @@ svg {
                 <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-when-signaling-adds-value" class="internal xref">When Signaling Adds Value</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-media-scope-and-updates" class="internal xref">Media Scope and Updates</a></p>
+                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-initial-invite-with-a-prefe" class="internal xref">Initial INVITE with a Preference for Outgoing Audio</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
+                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-media-scope-and-updates" class="internal xref">Media Scope and Updates</a></p>
 </li>
             </ul>
 </li>
@@ -1969,8 +1972,12 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 <span class="refAuthor">Spittka, J.</span>, <span class="refAuthor">Vos, K.</span>, and <span class="refAuthor">JM. Valin</span>, <span class="refTitle">"RTP Payload Format for the Opus Speech and Audio Codec"</span>, <span class="seriesInfo">RFC 7587</span>, <span class="seriesInfo">DOI 10.17487/RFC7587</span>, <time datetime="2015-06" class="refDate">June 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7587">https://www.rfc-editor.org/rfc/rfc7587</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8831">[RFC8831]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jesup, R.</span>, <span class="refAuthor">Loreto, S.</span>, and <span class="refAuthor">M. Tüxen</span>, <span class="refTitle">"WebRTC Data Channels"</span>, <span class="seriesInfo">RFC 8831</span>, <span class="seriesInfo">DOI 10.17487/RFC8831</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8831">https://www.rfc-editor.org/rfc/rfc8831</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8866">[RFC8866]</dt>
+      <dd>
+<span class="refAuthor">Begen, A.</span>, <span class="refAuthor">Kyzivat, P.</span>, <span class="refAuthor">Perkins, C.</span>, and <span class="refAuthor">M. Handley</span>, <span class="refTitle">"SDP: Session Description Protocol"</span>, <span class="seriesInfo">RFC 8866</span>, <span class="seriesInfo">DOI 10.17487/RFC8866</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8866">https://www.rfc-editor.org/rfc/rfc8866</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1992,23 +1999,124 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
 <p id="appendix-A.1-2">If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="media-scope-and-updates">
+<div id="initial-invite-with-a-preference-for-outgoing-audio">
 <section id="appendix-A.2">
+        <h3 id="name-initial-invite-with-a-prefe">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-initial-invite-with-a-prefe" class="section-name selfRef">Initial INVITE with a Preference for Outgoing Audio</a>
+        </h3>
+<p id="appendix-A.2-1">Alice calls Bob over a direct SIP leg using TLS for signaling. She
+attaches a preference to the audio she sends. The offer contains
+bidirectional audio and video. Assume Bob can retrieve version 1
+of the APT identified by <code>apt-42</code> over authenticated HTTPS. The APT
+expresses <code>train-ai=n</code> using the AIPREF vocabulary
+<span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>. The JSON below is an illustrative decoded
+view of the object.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-2">
+<pre>
+{
+  "id": "apt-42",
+  "version": 1,
+  "target": { "mid": "audio", "sender": "offerer" },
+  "preferences": { "train-ai": "n" }
+}
+</pre><a href="#appendix-A.2-2" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.2-3"><strong>1. INVITE.</strong> Alice sends an <code>AI-Pref</code> header that references
+<code>apt-42</code>. The <code>a=aipref</code> attribute under the audio <code>m=</code> line binds
+the same identifier to the media description labeled <code>audio</code>. Bob
+uses the call leg, the media description, and the sender to identify
+Alice's outgoing audio. Alice's video and Bob's audio are outside
+that scope.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-4">
+<pre>
+INVITE sips:bob@192.0.2.20:5061 SIP/2.0
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+Max-Forwards: 70
+From: Alice &lt;sips:alice@example.com&gt;;tag=a1
+To: Bob &lt;sips:bob@example.net&gt;
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: &lt;sips:alice@192.0.2.10:5061&gt;
+AI-Pref: apt-42;scope=media;version=1;
+ uri=&lt;https://prefs.example.com/apt-42/v1&gt;
+Content-Type: application/sdp
+Content-Length: 239
+
+v=0
+o=alice 1000 1 IN IP4 192.0.2.10
+s=-
+c=IN IP4 192.0.2.10
+t=0 0
+m=audio 40000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+a=mid:audio
+a=sendrecv
+a=aipref:mid apt-42
+m=video 40002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+</pre><a href="#appendix-A.2-4" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts the INVITE and includes an SDP answer
+accepting both media streams (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>).<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-6">
+<pre>
+SIP/2.0 200 OK
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+From: Alice &lt;sips:alice@example.com&gt;;tag=a1
+To: Bob &lt;sips:bob@example.net&gt;;tag=b1
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: &lt;sips:bob@192.0.2.20:5061&gt;
+Content-Type: application/sdp
+Content-Length: 216
+
+v=0
+o=bob 2000 1 IN IP4 192.0.2.20
+s=-
+c=IN IP4 192.0.2.20
+t=0 0
+m=audio 41000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+a=mid:audio
+a=sendrecv
+m=video 41002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+</pre><a href="#appendix-A.2-6" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.2-7"><strong>Rejected media.</strong> If Bob accepts audio but rejects video, he sets
+the port field of the corresponding video <code>m=</code> line in the answer to
+<code>0</code> (<code>m=video 0 RTP/AVP 96</code>). If Bob rejects the entire SDP offer, he
+should return <code>488 Not Acceptable Here</code> with a <code>Warning</code> header
+explaining why (<span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>, <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>).<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-8">A peer that supports AIPREF can resolve the referenced statement and
+identify the media it covers. A legacy peer can ignore the unfamiliar
+SIP header and SDP attribute and return the same <code>200 OK</code> and SDP
+answer (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). This binding defines no response
+field for rejecting an AIPREF statement. Whether Bob received,
+understood, or honored the preference remains unconfirmed.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="media-scope-and-updates">
+<section id="appendix-A.3">
         <h3 id="name-media-scope-and-updates">
-<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-media-scope-and-updates" class="section-name selfRef">Media Scope and Updates</a>
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-media-scope-and-updates" class="section-name selfRef">Media Scope and Updates</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-A.2-1.1">
-            <p id="appendix-A.2-1.1.1"><strong>Audio and video:</strong> The caller attaches <code>train-ai=n</code> to the audio it sends. No preference is implied for the caller's video or for audio sent by the remote endpoint, even if the audio description is bidirectional.<a href="#appendix-A.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-A.3-1.1">
+            <p id="appendix-A.3-1.1.1"><strong>Audio and video:</strong> The caller attaches <code>train-ai=n</code> to the audio it sends. No preference is implied for the caller's video or for audio sent by the remote endpoint, even if the audio description is bidirectional.<a href="#appendix-A.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.2-1.2">
-            <p id="appendix-A.2-1.2.1"><strong>Mid-call update:</strong> A successful offer/answer exchange withdraws the caller's SDP attachment for that audio. The updated SDP supplies no training preference for that scope. It supplies neither permission nor a replacement for any other applicable statement. A failed offer/answer exchange does not establish the proposed replacement.<a href="#appendix-A.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.3-1.2">
+            <p id="appendix-A.3-1.2.1"><strong>Mid-call update:</strong> A successful offer/answer exchange withdraws the caller's SDP attachment for that audio. The updated SDP supplies no training preference for that scope. It supplies neither permission nor a replacement for any other applicable statement. A failed offer/answer exchange does not establish the proposed replacement.<a href="#appendix-A.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.2-1.3">
-            <p id="appendix-A.2-1.3.1"><strong>Legacy endpoint:</strong> An endpoint that does not recognize the attribute can complete the call. A successful SIP response or ACK does not show that the endpoint understood, accepted, or honored the preference.<a href="#appendix-A.2-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.3-1.3">
+            <p id="appendix-A.3-1.3.1"><strong>Legacy endpoint:</strong> An endpoint that does not recognize the attribute can complete the call. A successful SIP response or ACK does not show that the endpoint understood, accepted, or honored the preference.<a href="#appendix-A.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.2-1.4">
-            <p id="appendix-A.2-1.4.1"><strong>Multiple statements:</strong> If two independent statements demonstrably apply to the same outgoing audio, apply <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a> to each relevant category. Do not combine them with a statement for the other endpoint's audio solely because they share a call leg.<a href="#appendix-A.2-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-A.3-1.4">
+            <p id="appendix-A.3-1.4.1"><strong>Multiple statements:</strong> If two independent statements demonstrably apply to the same outgoing audio, apply <a href="#conflict-resolution" class="auto internal xref">Section 7.3</a> to each relevant category. Do not combine them with a statement for the other endpoint's audio solely because they share a call leg.<a href="#appendix-A.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
