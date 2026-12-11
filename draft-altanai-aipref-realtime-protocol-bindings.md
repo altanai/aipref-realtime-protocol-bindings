@@ -46,6 +46,7 @@ informative:
   RFC5888:
   RFC7587:
   RFC8831:
+  RFC8866:
   I-D.ietf-aipref-attach:
 
 ...
@@ -370,6 +371,104 @@ This appendix is non-normative. The examples show which statement a recipient ca
 An enterprise caller uses a SIP endpoint to call a partner's contact center. The contact center generates a call summary and may separately use incoming audio to train a model. The caller has indicated `train-ai=n` for the audio they send. The caller's local setting is not visible to the contact center, and the systems do not share an application interface for conveying it. An attachment in the SDP offer can associate the statement with the caller's outgoing audio when the receiving system identifies that media. The training preference does not authorize or prohibit the summary.
 
 If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.
+
+## Initial INVITE with a Preference for Outgoing Audio
+
+Alice calls Bob over a direct SIP leg using TLS for signaling. She
+attaches a preference to the audio she sends. The offer contains
+bidirectional audio and video. Assume Bob can retrieve version 1
+of the APT identified by `apt-42` over authenticated HTTPS. The APT
+expresses `train-ai=n` using the AIPREF vocabulary
+{{I-D.ietf-aipref-vocab}}. The JSON below is an illustrative decoded
+view of the object.
+
+~~~
+{
+  "id": "apt-42",
+  "version": 1,
+  "target": { "mid": "audio", "sender": "offerer" },
+  "preferences": { "train-ai": "n" }
+}
+~~~
+
+**1. INVITE.** Alice sends an `AI-Pref` header that references
+`apt-42`. The `a=aipref` attribute under the audio `m=` line binds
+the same identifier to the media description labeled `audio`. Bob
+uses the call leg, the media description, and the sender to identify
+Alice's outgoing audio. Alice's video and Bob's audio are outside
+that scope.
+
+~~~
+INVITE sips:bob@192.0.2.20:5061 SIP/2.0
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+Max-Forwards: 70
+From: Alice <sips:alice@example.com>;tag=a1
+To: Bob <sips:bob@example.net>
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: <sips:alice@192.0.2.10:5061>
+AI-Pref: apt-42;scope=media;version=1;
+ uri=<https://prefs.example.com/apt-42/v1>
+Content-Type: application/sdp
+Content-Length: 239
+
+v=0
+o=alice 1000 1 IN IP4 192.0.2.10
+s=-
+c=IN IP4 192.0.2.10
+t=0 0
+m=audio 40000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+a=mid:audio
+a=sendrecv
+a=aipref:mid apt-42
+m=video 40002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+~~~
+
+**2. 200 OK.** Bob accepts the INVITE and includes an SDP answer
+accepting both media streams ({{RFC3261}}, {{RFC3264}}).
+
+~~~
+SIP/2.0 200 OK
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+From: Alice <sips:alice@example.com>;tag=a1
+To: Bob <sips:bob@example.net>;tag=b1
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: <sips:bob@192.0.2.20:5061>
+Content-Type: application/sdp
+Content-Length: 216
+
+v=0
+o=bob 2000 1 IN IP4 192.0.2.20
+s=-
+c=IN IP4 192.0.2.20
+t=0 0
+m=audio 41000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+a=mid:audio
+a=sendrecv
+m=video 41002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+~~~
+
+**Rejected media.** If Bob accepts audio but rejects video, he sets
+the port field of the corresponding video `m=` line in the answer to
+`0` (`m=video 0 RTP/AVP 96`). If Bob rejects the entire SDP offer, he
+should return `488 Not Acceptable Here` with a `Warning` header
+explaining why ({{RFC3264}}, {{RFC3261}}).
+
+A peer that supports AIPREF can resolve the referenced statement and
+identify the media it covers. A legacy peer can ignore the unfamiliar
+SIP header and SDP attribute and return the same `200 OK` and SDP
+answer ({{RFC3261}}, {{RFC8866}}). This binding defines no response
+field for rejecting an AIPREF statement. Whether Bob received,
+understood, or honored the preference remains unconfirmed.
 
 ## Media Scope and Updates
 
