@@ -46,6 +46,7 @@ informative:
   RFC5888:
   RFC7587:
   RFC8831:
+  RFC8866:
   I-D.ietf-aipref-attach:
 
 ...
@@ -370,6 +371,98 @@ This appendix is non-normative. The examples show which statement a recipient ca
 An enterprise caller uses a SIP endpoint to call a partner's contact center. The contact center generates a call summary and may separately use incoming audio to train a model. The caller has indicated `train-ai=n` for the audio they send. The caller's local setting is not visible to the contact center, and the systems do not share an application interface for conveying it. An attachment in the SDP offer can associate the statement with the caller's outgoing audio when the receiving system identifies that media. The training preference does not authorize or prohibit the summary.
 
 If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.
+
+## Initial INVITE with a Preference for Outgoing Audio
+
+Alice calls Bob over a direct SIP leg using TLS for signaling. She
+attaches a preference to the audio she sends. The offer contains
+bidirectional audio and video. Assume Bob can retrieve the APT
+identified by `p1` over authenticated HTTPS. The APT expresses
+`train-ai=n` using the AIPREF vocabulary {{I-D.ietf-aipref-vocab}}.
+
+**1. INVITE.** Alice sends an `AI-Pref` header that references `p1`.
+The `a=aipref` attribute under the audio `m=` line binds the same
+identifier to the media description labeled `audio`. Bob associates
+the statement with audio sent by Alice on this leg. Alice's video
+and Bob's audio are outside that scope.
+
+~~~
+INVITE sips:bob@192.0.2.20:5061 SIP/2.0
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+Max-Forwards: 70
+From: Alice <sips:alice@example.com>;tag=a1
+To: Bob <sips:bob@example.net>
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: <sips:alice@192.0.2.10:5061>
+AI-Pref: p1;scope=media;uri=<https://prefs.example.com/p1>
+Content-Type: application/sdp
+Content-Length: 213
+
+v=0
+o=alice 1000 1 IN IP4 192.0.2.10
+s=-
+c=IN IP4 192.0.2.10
+t=0 0
+m=audio 40000 RTP/AVP 0
+a=mid:audio
+a=sendrecv
+a=aipref:mid p1
+m=video 40002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+~~~
+
+**2. 200 OK.** Bob accepts both media descriptions. If Bob supports
+this binding, he can obtain the referenced statement and identify
+the media it covers. The SIP response reports the result of the
+media offer.
+
+~~~
+SIP/2.0 200 OK
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
+From: Alice <sips:alice@example.com>;tag=a1
+To: Bob <sips:bob@example.net>;tag=b1
+Call-ID: example-1@192.0.2.10
+CSeq: 1 INVITE
+Contact: <sips:bob@192.0.2.20:5061>
+Content-Type: application/sdp
+Content-Length: 194
+
+v=0
+o=bob 2000 1 IN IP4 192.0.2.20
+s=-
+c=IN IP4 192.0.2.20
+t=0 0
+m=audio 41000 RTP/AVP 0
+a=mid:audio
+a=sendrecv
+m=video 41002 RTP/AVP 96
+a=mid:video
+a=sendrecv
+a=rtpmap:96 VP8/90000
+~~~
+
+**3. ACK.** Alice acknowledges the SIP response and the call proceeds.
+
+~~~
+ACK sips:bob@192.0.2.20:5061 SIP/2.0
+Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a2
+Max-Forwards: 70
+From: Alice <sips:alice@example.com>;tag=a1
+To: Bob <sips:bob@example.net>;tag=b1
+Call-ID: example-1@192.0.2.10
+CSeq: 1 ACK
+Content-Length: 0
+~~~
+
+If Bob supports the offered media but lacks AIPREF support, he can
+return the same SDP answer. He ignores the unfamiliar SIP
+header and SDP attribute ({{RFC3261}} and {{RFC8866}}). In either case,
+Alice can confirm that both media descriptions were accepted. Whether
+Bob received, understood, or honored the preference remains unknown to
+Alice from this exchange.
 
 ## Media Scope and Updates
 
