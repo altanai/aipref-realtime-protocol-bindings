@@ -2006,15 +2006,28 @@ a=aipref:&lt;scope&gt; &lt;identifier&gt; [&lt;parameter&gt;=&lt;value&gt; ...]
         </h3>
 <p id="appendix-A.2-1">Alice calls Bob over a direct SIP leg using TLS for signaling. She
 attaches a preference to the audio she sends. The offer contains
-bidirectional audio and video. Assume Bob can retrieve the APT
-identified by <code>p1</code> over authenticated HTTPS. The APT expresses
-<code>train-ai=n</code> using the AIPREF vocabulary <span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-2"><strong>1. INVITE.</strong> Alice sends an <code>AI-Pref</code> header that references <code>p1</code>.
-The <code>a=aipref</code> attribute under the audio <code>m=</code> line binds the same
-identifier to the media description labeled <code>audio</code>. Bob associates
-the statement with audio sent by Alice on this leg. Alice's video
-and Bob's audio are outside that scope.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.2-3">
+bidirectional audio and video. Assume Bob can retrieve version 1
+of the APT identified by <code>apt-42</code> over authenticated HTTPS. The APT
+expresses <code>train-ai=n</code> using the AIPREF vocabulary
+<span>[<a href="#I-D.ietf-aipref-vocab" class="cite xref">I-D.ietf-aipref-vocab</a>]</span>. The JSON below is an illustrative decoded
+view of the object.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-2">
+<pre>
+{
+  "id": "apt-42",
+  "version": 1,
+  "target": { "mid": "audio", "sender": "offerer" },
+  "preferences": { "train-ai": "n" }
+}
+</pre><a href="#appendix-A.2-2" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.2-3"><strong>1. INVITE.</strong> Alice sends an <code>AI-Pref</code> header that references
+<code>apt-42</code>. The <code>a=aipref</code> attribute under the audio <code>m=</code> line binds
+the same identifier to the media description labeled <code>audio</code>. Bob
+uses the call leg, the media description, and the sender to identify
+Alice's outgoing audio. Alice's video and Bob's audio are outside
+that scope.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-4">
 <pre>
 INVITE sips:bob@192.0.2.20:5061 SIP/2.0
 Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
@@ -2024,9 +2037,10 @@ To: Bob &lt;sips:bob@example.net&gt;
 Call-ID: example-1@192.0.2.10
 CSeq: 1 INVITE
 Contact: &lt;sips:alice@192.0.2.10:5061&gt;
-AI-Pref: p1;scope=media;uri=&lt;https://prefs.example.com/p1&gt;
+AI-Pref: apt-42;scope=media;version=1;
+ uri=&lt;https://prefs.example.com/apt-42/v1&gt;
 Content-Type: application/sdp
-Content-Length: 213
+Content-Length: 217
 
 v=0
 o=alice 1000 1 IN IP4 192.0.2.10
@@ -2036,18 +2050,18 @@ t=0 0
 m=audio 40000 RTP/AVP 0
 a=mid:audio
 a=sendrecv
-a=aipref:mid p1
+a=aipref:mid apt-42
 m=video 40002 RTP/AVP 96
 a=mid:video
 a=sendrecv
 a=rtpmap:96 VP8/90000
-</pre><a href="#appendix-A.2-3" class="pilcrow">¶</a>
+</pre><a href="#appendix-A.2-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-4"><strong>2. 200 OK.</strong> Bob accepts both media descriptions. If Bob supports
+<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts both media descriptions. If Bob supports
 this binding, he can obtain the referenced statement and identify
 the media it covers. The SIP response reports the result of the
-media offer.<a href="#appendix-A.2-4" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.2-5">
+media offer.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-6">
 <pre>
 SIP/2.0 200 OK
 Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a1
@@ -2071,10 +2085,10 @@ m=video 41002 RTP/AVP 96
 a=mid:video
 a=sendrecv
 a=rtpmap:96 VP8/90000
-</pre><a href="#appendix-A.2-5" class="pilcrow">¶</a>
+</pre><a href="#appendix-A.2-6" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-6"><strong>3. ACK.</strong> Alice acknowledges the SIP response and the call proceeds.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.2-7">
+<p id="appendix-A.2-7"><strong>3. ACK.</strong> Alice acknowledges the SIP response and the call proceeds.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.2-8">
 <pre>
 ACK sips:bob@192.0.2.20:5061 SIP/2.0
 Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a2
@@ -2084,14 +2098,14 @@ To: Bob &lt;sips:bob@example.net&gt;;tag=b1
 Call-ID: example-1@192.0.2.10
 CSeq: 1 ACK
 Content-Length: 0
-</pre><a href="#appendix-A.2-7" class="pilcrow">¶</a>
+</pre><a href="#appendix-A.2-8" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-8">If Bob supports the offered media but lacks AIPREF support, he can
+<p id="appendix-A.2-9">If Bob supports the offered media but lacks AIPREF support, he can
 return the same SDP answer. He ignores the unfamiliar SIP
 header and SDP attribute (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span> and <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). In either case,
 Alice can confirm that both media descriptions were accepted. Whether
 Bob received, understood, or honored the preference remains unknown to
-Alice from this exchange.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
+Alice from this exchange.<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="media-scope-and-updates">
