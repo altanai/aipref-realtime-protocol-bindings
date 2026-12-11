@@ -410,7 +410,7 @@ Contact: <sips:alice@192.0.2.10:5061>
 AI-Pref: apt-42;scope=media;version=1;
  uri=<https://prefs.example.com/apt-42/v1>
 Content-Type: application/sdp
-Content-Length: 217
+Content-Length: 239
 
 v=0
 o=alice 1000 1 IN IP4 192.0.2.10
@@ -418,6 +418,7 @@ s=-
 c=IN IP4 192.0.2.10
 t=0 0
 m=audio 40000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
 a=mid:audio
 a=sendrecv
 a=aipref:mid apt-42
@@ -427,10 +428,12 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 ~~~
 
-**2. 200 OK.** Bob accepts both media descriptions. If Bob supports
-this binding, he can obtain the referenced statement and identify
-the media it covers. The SIP response reports the result of the
-media offer.
+**2. 200 OK.** Bob accepts the INVITE and includes his SDP answer
+({{RFC3261}}, {{RFC3264}}). The audio and video `m=` lines both
+have nonzero ports, so both streams are accepted. The answer selects
+PCMU for audio and VP8 for video, marks both streams `sendrecv`,
+and gives Bob's RTP receive ports as 41000 for audio and 41002 for
+video.
 
 ~~~
 SIP/2.0 200 OK
@@ -441,7 +444,7 @@ Call-ID: example-1@192.0.2.10
 CSeq: 1 INVITE
 Contact: <sips:bob@192.0.2.20:5061>
 Content-Type: application/sdp
-Content-Length: 194
+Content-Length: 216
 
 v=0
 o=bob 2000 1 IN IP4 192.0.2.20
@@ -449,6 +452,7 @@ s=-
 c=IN IP4 192.0.2.20
 t=0 0
 m=audio 41000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
 a=mid:audio
 a=sendrecv
 m=video 41002 RTP/AVP 96
@@ -470,12 +474,11 @@ CSeq: 1 ACK
 Content-Length: 0
 ~~~
 
-If Bob supports the offered media but lacks AIPREF support, he can
-return the same SDP answer. He ignores the unfamiliar SIP
-header and SDP attribute ({{RFC3261}} and {{RFC8866}}). In either case,
-Alice can confirm that both media descriptions were accepted. Whether
-Bob received, understood, or honored the preference remains unknown to
-Alice from this exchange.
+A peer that supports AIPREF can resolve the referenced statement and
+identify the media it covers. A legacy peer can ignore the unfamiliar
+SIP header and SDP attribute and return the same `200 OK` and SDP
+answer ({{RFC3261}}, {{RFC8866}}). Whether Bob received, understood, or
+honored the preference remains unconfirmed in either case.
 
 ## Media Scope and Updates
 
