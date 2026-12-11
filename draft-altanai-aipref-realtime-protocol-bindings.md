@@ -428,12 +428,8 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 ~~~
 
-**2. 200 OK.** Bob accepts the INVITE and includes his SDP answer
-({{RFC3261}}, {{RFC3264}}). The audio and video `m=` lines both
-have nonzero ports, so both streams are accepted. The answer selects
-PCMU for audio and VP8 for video, marks both streams `sendrecv`,
-and gives Bob's RTP receive ports as 41000 for audio and 41002 for
-video.
+**2. 200 OK.** Bob accepts the INVITE and includes an SDP answer
+accepting both media streams ({{RFC3261}}, {{RFC3264}}).
 
 ~~~
 SIP/2.0 200 OK
@@ -474,11 +470,18 @@ CSeq: 1 ACK
 Content-Length: 0
 ~~~
 
+**Rejected media.** If Bob accepts audio but rejects video, he sets
+the port field of the corresponding video `m=` line in the answer to
+`0` (`m=video 0 RTP/AVP 96`). If Bob rejects the entire SDP offer, he
+should return `488 Not Acceptable Here` with a `Warning` header
+explaining why ({{RFC3264}}, {{RFC3261}}).
+
 A peer that supports AIPREF can resolve the referenced statement and
 identify the media it covers. A legacy peer can ignore the unfamiliar
 SIP header and SDP attribute and return the same `200 OK` and SDP
-answer ({{RFC3261}}, {{RFC8866}}). Whether Bob received, understood, or
-honored the preference remains unconfirmed in either case.
+answer ({{RFC3261}}, {{RFC8866}}). This binding defines no response
+field for rejecting an AIPREF statement. Whether Bob received,
+understood, or honored the preference remains unconfirmed.
 
 ## Media Scope and Updates
 
