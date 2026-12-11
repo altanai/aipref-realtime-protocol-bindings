@@ -2087,30 +2087,17 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 </pre><a href="#appendix-A.2-6" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-7"><strong>3. ACK.</strong> Alice acknowledges the SIP response and the call proceeds.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.2-8">
-<pre>
-ACK sips:bob@192.0.2.20:5061 SIP/2.0
-Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a2
-Max-Forwards: 70
-From: Alice &lt;sips:alice@example.com&gt;;tag=a1
-To: Bob &lt;sips:bob@example.net&gt;;tag=b1
-Call-ID: example-1@192.0.2.10
-CSeq: 1 ACK
-Content-Length: 0
-</pre><a href="#appendix-A.2-8" class="pilcrow">¶</a>
-</div>
-<p id="appendix-A.2-9"><strong>Rejected media.</strong> If Bob accepts audio but rejects video, he sets
+<p id="appendix-A.2-7"><strong>Rejected media.</strong> If Bob accepts audio but rejects video, he sets
 the port field of the corresponding video <code>m=</code> line in the answer to
 <code>0</code> (<code>m=video 0 RTP/AVP 96</code>). If Bob rejects the entire SDP offer, he
 should return <code>488 Not Acceptable Here</code> with a <code>Warning</code> header
-explaining why (<span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>, <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>).<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-10">A peer that supports AIPREF can resolve the referenced statement and
+explaining why (<span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>, <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>).<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-8">A peer that supports AIPREF can resolve the referenced statement and
 identify the media it covers. A legacy peer can ignore the unfamiliar
 SIP header and SDP attribute and return the same <code>200 OK</code> and SDP
 answer (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). This binding defines no response
 field for rejecting an AIPREF statement. Whether Bob received,
-understood, or honored the preference remains unconfirmed.<a href="#appendix-A.2-10" class="pilcrow">¶</a></p>
+understood, or honored the preference remains unconfirmed.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="media-scope-and-updates">
