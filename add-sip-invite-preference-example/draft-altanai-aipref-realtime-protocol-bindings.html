@@ -2058,12 +2058,8 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 </pre><a href="#appendix-A.2-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts the INVITE and includes his SDP answer
-(<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>). The audio and video <code>m=</code> lines both
-have nonzero ports, so both streams are accepted. The answer selects
-PCMU for audio and VP8 for video, marks both streams <code>sendrecv</code>,
-and gives Bob's RTP receive ports as 41000 for audio and 41002 for
-video.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts the INVITE and includes an SDP answer
+accepting both media streams (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>).<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A.2-6">
 <pre>
 SIP/2.0 200 OK
@@ -2104,11 +2100,17 @@ CSeq: 1 ACK
 Content-Length: 0
 </pre><a href="#appendix-A.2-8" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-9">A peer that supports AIPREF can resolve the referenced statement and
+<p id="appendix-A.2-9"><strong>Rejected media.</strong> If Bob accepts audio but rejects video, he sets
+the port field of the corresponding video <code>m=</code> line in the answer to
+<code>0</code> (<code>m=video 0 RTP/AVP 96</code>). If Bob rejects the entire SDP offer, he
+should return <code>488 Not Acceptable Here</code> with a <code>Warning</code> header
+explaining why (<span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>, <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>).<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-10">A peer that supports AIPREF can resolve the referenced statement and
 identify the media it covers. A legacy peer can ignore the unfamiliar
 SIP header and SDP attribute and return the same <code>200 OK</code> and SDP
-answer (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). Whether Bob received, understood, or
-honored the preference remains unconfirmed in either case.<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
+answer (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). This binding defines no response
+field for rejecting an AIPREF statement. Whether Bob received,
+understood, or honored the preference remains unconfirmed.<a href="#appendix-A.2-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="media-scope-and-updates">
