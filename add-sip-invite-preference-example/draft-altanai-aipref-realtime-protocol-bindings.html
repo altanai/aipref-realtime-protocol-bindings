@@ -2040,7 +2040,7 @@ Contact: &lt;sips:alice@192.0.2.10:5061&gt;
 AI-Pref: apt-42;scope=media;version=1;
  uri=&lt;https://prefs.example.com/apt-42/v1&gt;
 Content-Type: application/sdp
-Content-Length: 217
+Content-Length: 239
 
 v=0
 o=alice 1000 1 IN IP4 192.0.2.10
@@ -2048,6 +2048,7 @@ s=-
 c=IN IP4 192.0.2.10
 t=0 0
 m=audio 40000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
 a=mid:audio
 a=sendrecv
 a=aipref:mid apt-42
@@ -2057,10 +2058,12 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 </pre><a href="#appendix-A.2-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts both media descriptions. If Bob supports
-this binding, he can obtain the referenced statement and identify
-the media it covers. The SIP response reports the result of the
-media offer.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-5"><strong>2. 200 OK.</strong> Bob accepts the INVITE and includes his SDP answer
+(<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC3264" class="cite xref">RFC3264</a>]</span>). The audio and video <code>m=</code> lines both
+have nonzero ports, so both streams are accepted. The answer selects
+PCMU for audio and VP8 for video, marks both streams <code>sendrecv</code>,
+and gives Bob's RTP receive ports as 41000 for audio and 41002 for
+video.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A.2-6">
 <pre>
 SIP/2.0 200 OK
@@ -2071,7 +2074,7 @@ Call-ID: example-1@192.0.2.10
 CSeq: 1 INVITE
 Contact: &lt;sips:bob@192.0.2.20:5061&gt;
 Content-Type: application/sdp
-Content-Length: 194
+Content-Length: 216
 
 v=0
 o=bob 2000 1 IN IP4 192.0.2.20
@@ -2079,6 +2082,7 @@ s=-
 c=IN IP4 192.0.2.20
 t=0 0
 m=audio 41000 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
 a=mid:audio
 a=sendrecv
 m=video 41002 RTP/AVP 96
@@ -2100,12 +2104,11 @@ CSeq: 1 ACK
 Content-Length: 0
 </pre><a href="#appendix-A.2-8" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2-9">If Bob supports the offered media but lacks AIPREF support, he can
-return the same SDP answer. He ignores the unfamiliar SIP
-header and SDP attribute (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span> and <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). In either case,
-Alice can confirm that both media descriptions were accepted. Whether
-Bob received, understood, or honored the preference remains unknown to
-Alice from this exchange.<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-9">A peer that supports AIPREF can resolve the referenced statement and
+identify the media it covers. A legacy peer can ignore the unfamiliar
+SIP header and SDP attribute and return the same <code>200 OK</code> and SDP
+answer (<span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, <span>[<a href="#RFC8866" class="cite xref">RFC8866</a>]</span>). Whether Bob received, understood, or
+honored the preference remains unconfirmed in either case.<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="media-scope-and-updates">
