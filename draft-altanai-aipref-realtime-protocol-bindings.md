@@ -457,19 +457,6 @@ a=sendrecv
 a=rtpmap:96 VP8/90000
 ~~~
 
-**3. ACK.** Alice acknowledges the SIP response and the call proceeds.
-
-~~~
-ACK sips:bob@192.0.2.20:5061 SIP/2.0
-Via: SIP/2.0/TLS 192.0.2.10:5061;branch=z9hG4bK-a2
-Max-Forwards: 70
-From: Alice <sips:alice@example.com>;tag=a1
-To: Bob <sips:bob@example.net>;tag=b1
-Call-ID: example-1@192.0.2.10
-CSeq: 1 ACK
-Content-Length: 0
-~~~
-
 **Rejected media.** If Bob accepts audio but rejects video, he sets
 the port field of the corresponding video `m=` line in the answer to
 `0` (`m=video 0 RTP/AVP 96`). If Bob rejects the entire SDP offer, he
