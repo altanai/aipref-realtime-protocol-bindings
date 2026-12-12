@@ -374,7 +374,7 @@ An enterprise caller uses a SIP endpoint to call a partner's contact center. The
 
 If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.
 
-For example, an HTTP response carrying a recording of the caller's audio can express the statement as `Content-Usage: train-ai=n`. The field applies to that HTTP representation. A crawler can also receive a `Content-Usage` rule in `robots.txt` for matching content it fetches (Sections 2 and 3 of {{I-D.ietf-aipref-attach}}). In contrast, the live call below uses HTTPS to retrieve the preference object, not to deliver the audio. A statement about one endpoint's outgoing stream does not automatically cover an entire mixed recording.
+In the live call below, HTTPS retrieves the preference object, not the audio. SIP/SDP associates the statement with the caller's outgoing audio. If the recorder can map that stream to a stored file containing only the covered audio, an HTTP response serving that file can convey `Content-Usage: train-ai=n` (Section 2 of {{I-D.ietf-aipref-attach}}). If the file mixes the caller's audio with the callee's, the caller's statement still applies to the caller's contribution, but it is not a statement about the whole file. The recorder can preserve the original statement with the relevant track or time interval in recording metadata.
 
 ## Initial INVITE with a Preference for Outgoing Audio
 
