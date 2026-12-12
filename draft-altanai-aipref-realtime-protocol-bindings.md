@@ -61,7 +61,7 @@ This document describes how to associate explicitly stated AI usage preferences 
 
 When one application controls a call and its AI features, a local setting or application API can make preferences available to the processor. That setting may not reach another service that receives and processes the media. This document examines the case where independently operated SIP systems need to associate an explicit usage preference with the media exchanged on a call leg and have no shared application interface to convey it.
 
-The AIPREF vocabulary {{I-D.ietf-aipref-vocab}} defines the meaning of usage preferences. Its HTTP attachment companion {{I-D.ietf-aipref-attach}} associates those preferences with content obtained via HTTP. This document considers association with live media described by SDP; it does not change the HTTP attachment mechanism. Appendix A compares signaling with application configuration and attachment to a recording.
+The AIPREF vocabulary {{I-D.ietf-aipref-vocab}} defines the meaning and serialization of usage preferences. Its HTTP attachment companion {{I-D.ietf-aipref-attach}} defines a `Content-Usage` field for HTTP messages and a `Content-Usage` rule for `robots.txt`. This document associates preferences with live media described by SDP, not with an HTTP representation. It does not change either HTTP attachment mechanism. Appendix A compares SIP signaling with application configuration and attachment to a recording.
 
 ## Goals
 
@@ -229,7 +229,9 @@ RTP control protocols such as RTCP, RTCP XR, and RTP/RTCP extensions for feedbac
 
 ## Retrieval via HTTPS
 
-Preferences referenced via `uri` MUST be retrievable over HTTPS with mutual authentication when sensitive. Servers SHOULD support conditional requests and caching so intermediaries can reuse validated APTs across multiple dialogs.
+The `uri` parameter in `AI-Pref` identifies an APT that the receiver can retrieve. Preferences referenced via `uri` MUST be retrievable over HTTPS with mutual authentication when sensitive. The receiver checks that the object it retrieves matches the identifier and, when supplied, the version in the SIP reference. The matching SDP attachment and the sending endpoint identify the live media covered by the statement. A successful HTTPS response alone establishes neither the association with that media nor the declaring party's authority.
+
+An HTTP `Content-Usage` field on the retrieval response, if present, applies to the representation in that response, as specified in Section 2 of {{I-D.ietf-aipref-attach}}. It does not attach a statement to the live media. For the retrieval example in Appendix A, the statement for live media is in the response body, inside the APT. If the object is unavailable or does not match the SIP reference, that reference supplies no usable statement; this does not imply permission or require rejecting the call.
 
 ## Repository Interaction
 
@@ -237,9 +239,9 @@ Policy repositories MAY expose a REST interface where clients submit dialog meta
 
 ## Conflict Resolution {#conflict-resolution}
 
-First determine which statements apply to the same asset. Statements about opposite media directions, different media descriptions, or different call legs are not combined merely because they occur in the same conversation. Copies of the same declaration are not independent statements.
+First determine which statements apply to the same asset. Statements about opposite media directions, different media descriptions, or different call legs are not combined merely because they occur in the same conversation. Copies or superseded versions of a declaration are not independent statements.
 
-When more than one independent statement applies to the same asset and usage category, combine them using the applicable rules in {{I-D.ietf-aipref-vocab}}. An unspecified preference is unknown, not an indication that the use is allowed. The binding adds no precedence between usage categories, declaring parties, or sources of local policy. It does not determine whether a use is authorized or whether the recipient must honor a statement.
+When more than one independent statement applies to the same asset and usage category, use the combination rules in Section 5.1 of {{I-D.ietf-aipref-vocab}}. Under the default rule, a disallow takes precedence over an allow, and a category with no explicit statement remains unknown. The binding adds no precedence between usage categories, declaring parties, or sources of local policy. It does not determine whether a use is authorized or whether the recipient must honor a statement.
 
 # Operational Considerations
 
@@ -372,22 +374,25 @@ An enterprise caller uses a SIP endpoint to call a partner's contact center. The
 
 If one application controls both the call and its AI features, its configuration or API can supply the preference without SIP signaling. If the processor receives only a stored recording, attaching the applicable statement to the recording may be sufficient. SDP carriage is a candidate when the receiving system needs the statement for a particular media stream during the call and does not have another shared interface for that association.
 
+For example, an HTTP response carrying a recording of the caller's audio can express the statement as `Content-Usage: train-ai=n`. The field applies to that HTTP representation. A crawler can also receive a `Content-Usage` rule in `robots.txt` for matching content it fetches (Sections 2 and 3 of {{I-D.ietf-aipref-attach}}). In contrast, the live call below uses HTTPS to retrieve the preference object, not to deliver the audio. A statement about one endpoint's outgoing stream does not automatically cover an entire mixed recording.
+
 ## Initial INVITE with a Preference for Outgoing Audio
 
 Alice calls Bob over a direct SIP leg using TLS for signaling. She
 attaches a preference to the audio she sends. The offer contains
 bidirectional audio and video. Assume Bob can retrieve version 1
-of the APT identified by `apt-42` over authenticated HTTPS. The APT
-expresses `train-ai=n` using the AIPREF vocabulary
-{{I-D.ietf-aipref-vocab}}. The JSON below is an illustrative decoded
-view of the object.
+of the APT identified by `apt-42` over authenticated HTTPS. The
+illustrative JSON response body below puts the statement in the
+`statement` member using the serialization in Section 6 of
+{{I-D.ietf-aipref-vocab}}. The JSON members around the statement are
+not part of the vocabulary.
 
 ~~~
 {
   "id": "apt-42",
   "version": 1,
   "target": { "mid": "audio", "sender": "offerer" },
-  "preferences": { "train-ai": "n" }
+  "statement": "train-ai=n"
 }
 ~~~
 
