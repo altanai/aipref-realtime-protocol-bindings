@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-24T00:25:56.499412+00:00",
+  "timestamp": "2026-12-13T00:34:39.399410+00:00",
   "repo": "altanai/aipref-realtime-protocol-bindings",
   "labels": [
     {
@@ -55,16 +55,24 @@
       "id": "I_kwDORH4Ioc8AAAABh4_WFQ",
       "title": "Separate SIP ACK and PRACK from AI preference acceptance",
       "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/1",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "altanai",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "## Problem\n\nThe SIP usage rules require ACK or PRACK to echo accepted `AI-Pref` identifiers and treat a missing `AI-Pref` in ACK as acceptance. A legacy endpoint can send a normal ACK after a final INVITE response. PRACK acknowledges a reliable provisional response when that procedure is in use. Neither message, by itself, establishes support for `AI-Pref` or a decision to honor it. The draft also needs to reconcile mandatory rejection for unsupported preferences with its stated legacy compatibility.\n\nSee [SIP signaling in the editor\u2019s copy](https://github.com/altanai/aipref-realtime-protocol-bindings/blob/main/draft-altanai-aipref-realtime-protocol-bindings.md#L156-L183), [RFC 3261 \u00a713](https://datatracker.ietf.org/doc/html/rfc3261#section-13), and [RFC 3262 \u00a7\u00a73\u20135](https://datatracker.ietf.org/doc/html/rfc3262#section-3).\n\n## Acceptance criteria\n\n- [ ] Remove the rule that absence of `AI-Pref` in ACK implies acceptance. Define the result when `AI-Pref` is absent or when peer support is unknown. An ordinary SIP response or acknowledgment must not be interpreted as consent or a commitment to honor a preference.\n- [ ] Reconcile the usage and error handling rules with advisory operation. For the baseline case, show that a legacy peer can complete the call while preference confirmation remains unknown. If explicit confirmation is retained, define who sends it, which declaration and scope it confirms, and whether it confirms receipt or a commitment to honor the preference.\n- [ ] Show a complete baseline `INVITE` / `200 OK` / `ACK` exchange and label the resulting preference state. If early media is in scope, show a separate reliable `183` / `PRACK` exchange using the procedures from RFC 3262.\n- [ ] Present the examples in fenced blocks with named anchors or captions as appropriate and check their cross-references in the generated TXT and HTML. Follow the [AIPREF attachment draft\u2019s Markdown source](https://github.com/ietf-wg-aipref/drafts/blob/main/draft-ietf-aipref-attach.md) for the presentation of wire examples, section references, and captioned figures.\n",
       "createdAt": "2026-11-23T21:36:10Z",
-      "updatedAt": "2026-11-23T21:36:10Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-12T00:23:38Z",
+      "closedAt": "2026-12-12T00:23:38Z",
+      "comments": [
+        {
+          "author": "altanai",
+          "authorAssociation": "OWNER",
+          "body": "ordinary SIP ACK and PRACK do not signal AIPREF acceptance",
+          "createdAt": "2026-12-12T00:23:38Z",
+          "updatedAt": "2026-12-12T00:23:38Z"
+        }
+      ]
     },
     {
       "number": 2,
@@ -97,6 +105,123 @@
       "updatedAt": "2026-11-23T23:40:15Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 5,
+      "id": "I_kwDORH4Ioc8AAAABnTy8Gw",
+      "title": "Align AIPREF binding scope and examples with the vocabulary",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/5",
+      "state": "CLOSED",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "## Problem\nThe current draft mixes carriage of expressed preferences with policy enforcement, local precedence, and category classification. SIPCORE also asked for a worked use case showing why signaling adds value beyond meeting settings.\n\n## Scope\n- Rewrite the abstract, scope, and terminology around sender-scoped attachment to live SIP/SDP media.\n- Reuse the AIPREF vocabulary\u2019s same-asset combination rules and replace Appendix A with binding examples and a comparison with application configuration and recording metadata.\n- Keep the existing wire grammar unchanged in this revision. PASSporT and vCon are separate follow-on work.\n\n## References\n- [SIPCORE discussion](https://mailarchive.ietf.org/arch/msg/sipcore/tSbnlzVtdum8EV5qKgErAsdrm2U/)\n- [AIPREF vocabulary](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/)\n- Related: #1, #2, and #3.",
+      "createdAt": "2026-12-10T23:36:50Z",
+      "updatedAt": "2026-12-10T23:46:32Z",
+      "closedAt": "2026-12-10T23:46:32Z",
+      "comments": []
+    },
+    {
+      "number": 7,
+      "id": "I_kwDORH4Ioc8AAAABnpMtRA",
+      "title": "Add an  example with a preference scoped to one media section",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/7",
+      "state": "OPEN",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "There was a ask from thr WG chairs to enhance this draft by including examples hence this issues tracks the need for \n\n1. simple  INVITE \u2192 200 OK \u2192 ACK flow simple call with separate audio and video media sections where say Alice declares that her outgoing audio may not be used for AI training. Show how Bob identifies the declarant, the audio section, and the media direction to which the preference applies. Show that Alice\u2019s video and Bob\u2019s audio have no preference from this declaration.\n\n2.  Example with second answer from a legacy peer that accepts the media without acknowledging the preference. In both paths, state what Alice can infer from the answer. \n\n[SIP example guidance, RFC 4485 section 4.6](https://datatracker.ietf.org/doc/html/rfc4485#section-4.6) \n[Per-media preference precedent, RFC 7866 section 7.3.2](https://datatracker.ietf.org/doc/html/rfc7866#section-7.3.2)",
+      "createdAt": "2026-12-11T22:27:40Z",
+      "updatedAt": "2026-12-11T23:26:00Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "altanai",
+          "authorAssociation": "OWNER",
+          "body": "## Declining model training. \n\nCaller A signals train-ai=n for A\u2019s outgoing audio stream. Callee B excludes that audio from model training. \nIf B\u2019s recap service cannot summarize the call without also using the audio for training, B does not generate an AI recap.\n\n```\nCaller (A)                Help desk (Provider B)      Live summarizer\n  |                           |                             |\n  | INVITE + SDP: audio-1     |                             |\n  | train-ai=n -------------->|                             |\n  |<----------- 200 OK + SDP |                             |\n  | ACK -------------------->|                             |\n  |====== caller audio =====>|                             |\n  |                           | Match caller audio to scope |\n  |                           | Recap workflow trains model |\n  |                           |       train-ai=n            |\n  |                           | Do not invoke summarizer    |\n  |                           | No AI recap or summary      |\n  |                           | No model training            |\n  |<====== call continues ===>|                             |\n```\n\ncaller specified train-ai=n for the caller\u2019s audio, so Live summarizer skips the bundled workflow. \nA recap using an existing model without training would be a separate decision.",
+          "createdAt": "2026-12-11T22:30:33Z",
+          "updatedAt": "2026-12-11T23:00:13Z"
+        },
+        {
+          "author": "altanai",
+          "authorAssociation": "OWNER",
+          "body": "## Allowing model fine-tuning. \n\nCaller A signals train-ai=y for A\u2019s outgoing video stream. Subject to any other applicable requirements, Callee B can select frames from that stream for fine-tuning. For example, B could use frames showing a fault during a remote maintenance call to fine-tune a visual assistant that drafts troubleshooting instructions for future calls.\n\n```\nTechnician (A)            Support provider (B)        Model training pipeline\n  |                           |                             |\n  | INVITE + SDP: video-1     |                             |\n  | AI-Pref: apt-43 --------->|                             |\n  |<----------- 200 OK + SDP |                             |\n  | ACK -------------------->|                             |\n  |=========== video =======>|                             |\n  |                           | Resolve apt-43: train-ai=y  |\n  |                           | Match video-1 sent by A     |\n  |                           |--- Selected video frames -->|\n  |                           |    for model fine-tuning    |\n  |<====== call continues ===>|                             |\n```\n\nUsecase of a remote maintenance call, where the technician sends an INVITE that references APT apt-43. The SDP attaches the same identifier to the equipment camera\u2019s media section, video-1. The resolved object expresses train-ai=y for the video the technician sends on that call leg.\n\n",
+          "createdAt": "2026-12-11T22:58:56Z",
+          "updatedAt": "2026-12-11T23:26:00Z"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "I_kwDORH4Ioc8AAAABnplYag",
+      "title": "Define optional SIP response attributes for AIPREF preference handling",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/9",
+      "state": "OPEN",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "question"
+      ],
+      "body": "## Problem\n\nThe initial INVITE example in #8 shows that a callee that processes an AIPREF attachment and a legacy callee that ignores the SIP header and SDP attribute can return the same `200 OK` and SDP answer. The current binding has no response field for a callee to communicate its decision about the statement. The caller can determine the media outcome, but cannot infer whether the callee understood the statement or intends to honor it.\n\nThis follows #1, which separates SIP ACK and PRACK from preference acceptance. This issue asks how a callee could report an explicit decision.\n\n## Desired behavior\n\nKeep call establishment independent of preference processing. When both endpoints support feedback, let the caller learn the callee's decision for the specific declaration and media it covers. Treat an absent, unrecognized, or mismatched result as unconfirmed. A legacy peer can still complete the call with an ordinary SDP answer.\n\n## One possible SIP extension\n\nDefine an optional SIP capability and a media-level SDP answer attribute. The caller advertises support using a proposed option tag in the INVITE.\n\n```sip\nSupported: aipref-result\n```\n\nA supporting callee could return an explicit result under the corresponding media description in its SDP answer.\n\n```sdp\na=mid:audio\na=aipref-result:apt-42 1 train-ai will-honor\n```\n\nThe names and syntax are illustrative. Bind the result to the responding dialog leg, the relevant offer and media section, and the declaration identified by APT ID and version. Here, the result concerns the offerer's outgoing audio and the `train-ai` category.\n\n- `will-honor` expresses a commitment for processing the callee controls within that scope.\n- `declined` means the callee understood the statement and declines to honor it.\n- An absent or invalid result leaves the outcome unconfirmed. A capability advertisement alone does not report a decision.\n\nThe setup result would communicate a commitment. Evidence of actual processing, including downstream use, would need a separate mechanism.\n\n## Examples to add\n\n- A matching positive result and an explicit decline.\n- The same `200 OK` from a legacy peer with no preference result.\n- A stale or mismatched result after a preference update, with the caller leaving the new declaration unconfirmed.\n\n[RFC 4485 \u00a74.1](https://datatracker.ietf.org/doc/html/rfc4485#section-4.1) describes SIP extension compatibility. [RFC 7866 \u00a77.3](https://datatracker.ietf.org/doc/html/rfc7866#section-7.3) offers a precedent for separating a recording preference from a recording state indication.\n",
+      "createdAt": "2026-12-11T22:55:06Z",
+      "updatedAt": "2026-12-11T23:01:59Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 10,
+      "id": "I_kwDORH4Ioc8AAAABnpr2lQ",
+      "title": "Add a vCon and CDR audit use case for scoped PASSporT preferences",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/10",
+      "state": "OPEN",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "enhancement"
+      ],
+      "body": "Add a use case for say Caller A signals `train-ai=n` for A\u2019s outgoing audio at call setup. The proposed PASSporT extension carries the scoped assertion or a digest-bound reference. Callee B\u2019s verifier records what it verified at setup, so an auditor can later connect the result to the right call leg and media without treating the result as proof of what the application did.\n\n```\nOrigin signer             Receiving verifier         Recorder/audit\n  |                           |                             |\n  | INVITE / Identity        |                             |\n  | signed preference ------>|                             |\n  | or reference + digest    |                             |\n  |                           | Verify signer and issuer    |\n  |                           | Match request and scope     |\n  |                           |--- Result + evidence ID --->|\n  |                           |                             |-- vCon:\n  |                           |                             |   media\n  |                           |                             |   link\n  |                           |                             |-- CDR:\n  |                           |                             |   event ID\n```\n\n- **Verification event:** Record the assertion, issuer, verification outcome and time, call-leg identifier, and media scope (including direction). Keep missing, unsupported, unavailable, or failed verification distinct from an affirmative or negative preference.\n- **vCon:** If media is recorded, show how a proposed attachment can associate the result and an access-controlled evidence reference with the relevant track or segment. Do not apply A\u2019s statement to an entire mixed recording when the scoped media cannot be identified.\n- **CDR:** Show an implementation-specific call-leg audit event ID. ofcourse do not store the raw PASSporT in the CDR.\n\nThe flow should show what A expressed, what B verified, and what the application actually did\n\nRelated: #7 (media-scoped signaling example) and altanai/draft-sip-passport-aipref#2 (companion PASSporT example).",
+      "createdAt": "2026-12-11T23:02:51Z",
+      "updatedAt": "2026-12-11T23:23:28Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 11,
+      "id": "I_kwDORH4Ioc8AAAABnqyPeg",
+      "title": "Define mid-call preference changes and add an SDP-bearing re-INVITE flow",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/11",
+      "state": "OPEN",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "question"
+      ],
+      "body": "### Problem\n\nThe initial INVITE example shows a preference scoped to one sender\u2019s media, but the draft does not yet say clearly what happens when that sender changes or withdraws the preference during an established call. A normal SIP response also does not tell the sender whether the receiving application will honor the change.\n\n### Design requirements\n\n- Scope a change to the existing confirmed SIP dialog, the SDP media description (same `a=mid` when present), and the declaring endpoint\u2019s outgoing direction. It must not change the peer\u2019s outgoing media or other media sections.\n- Specify how a receiver distinguishes replacement, explicit withdrawal, and unchanged signaling. Define when a valid change takes effect. A failed or rejected exchange must not install the proposed replacement; an SDP-less or unchanged refresh must not silently clear the previous declaration. Missing signaling is not permission.\n- Explain the impact on ongoing processing: identify which live media the new declaration applies to from the change onward, and do not imply that the change retroactively alters processing already performed or stored artifacts. Keep SIP negotiation, the recipient\u2019s decision to honor the preference, and actual processing separate.\n\n### Required worked flow\n\nAdd an **SDP-bearing re-INVITE** example to the draft. On an established call, Caller A changes `train-ai=y` to `train-ai=n` for A\u2019s outgoing audio only. Show the re-INVITE with the updated SDP offer and preference reference/version, Callee B\u2019s `200 OK` with the SDP answer, and the normal `ACK`. Identify the unchanged audio MID and show what happens to the declaration on success and on a rejected re-INVITE. Neither `200 OK` nor `ACK` is proof of preference acceptance or enforcement.\n\nFor the first version, use this re-INVITE path only; leave other SIP update methods and explicit callee feedback for separate discussion. Related: #7 (initial media scope), #9 (callee feedback), and #10 (audit handoff).",
+      "createdAt": "2026-12-12T00:29:42Z",
+      "updatedAt": "2026-12-12T00:30:48Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 12,
+      "id": "I_kwDORH4Ioc8AAAABnq51bw",
+      "title": "Distinguish AIPREF HTTP attachment from HTTPS retrieval in SIP/SDP",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/issues/12",
+      "state": "CLOSED",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "This protocol binding SIP/SDP draft uses an HTTPS URI to retrieve a preference object, but this can be confused with the AIPREF HTTP attachment mechanism. Both can express `train-ai=n`; they associate it with different assets.\n\nSo as proposed changes\n- Explain that an HTTP `Content-Usage` field applies to the representation in that message. A `robots.txt` `Content-Usage` rule is a separate mechanism for matching content fetched by a crawler. Neither binds a preference to live SIP media.\n- Clarify the proposed live flow: SIP identifies and references the preference object, HTTPS retrieves it, and SDP associates it with one endpoint\u2019s outgoing media on a call leg. A `Content-Usage` header on the object response would cover that HTTP representation, not the live media.\n- In Appendix A, contrast the same `train-ai=n` statement on an HTTP-delivered recording and on Caller A\u2019s outgoing audio. Show the AIPREF Section 6 serialization inside the illustrative preference object, without redefining the vocabulary or making the wrapper part of it.\n- Clarify that the vocabulary\u2019s default combination rules apply only to independent statements about the same asset and usage category, not duplicates or superseded versions.\n\nReferences: [AIPREF Vocabulary \u00a7\u00a75\u20136](https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-08#section-5), [AIPREF HTTP Attachment \u00a7\u00a72\u20133](https://datatracker.ietf.org/doc/html/draft-ietf-aipref-attach-05#section-2). Mid-call update mechanics remain in #11.",
+      "createdAt": "2026-12-12T00:40:01Z",
+      "updatedAt": "2026-12-12T01:13:04Z",
+      "closedAt": "2026-12-12T01:13:04Z",
+      "comments": []
     }
   ],
   "pulls": [
@@ -124,6 +249,90 @@
       "mergedBy": "altanai",
       "mergeCommit": {
         "oid": "4f5bf5cb4ff243d42520d478d7afb3f6e2b03de6"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDORH4Ioc8AAAABV6Hgiw",
+      "title": "Align live-media attachment scope and examples with AIPREF",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/pull/6",
+      "state": "MERGED",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Closes https://github.com/altanai/aipref-realtime-protocol-bindings/issues/5\n\n## Summary\n- Narrow the abstract, scope, and terminology to attachment of explicitly stated preferences to live media, separate from enforcement.\n- Defer combination of applicable statements to the AIPREF Vocabulary and replace the category decision tree with a cross-domain use case and media-scope/update examples.\n- Make the existing text consistent with advisory signaling without changing the SIP or SDP wire grammar. Fix the Conflict Resolution anchor and the attachment citation.\n\nRelated: #1, #2, #3. A full wire walkthrough remains follow-up work.\n\n## Validation\n- Diff whitespace check, static cross-reference check, and byte-for-byte SIP/SDP grammar comparison passed.\n- GitHub Actions runs the formatted Internet-Draft build.",
+      "createdAt": "2026-12-10T23:36:58Z",
+      "updatedAt": "2026-12-10T23:46:31Z",
+      "baseRepository": "altanai/aipref-realtime-protocol-bindings",
+      "baseRefName": "main",
+      "baseRefOid": "0ca0edd680257b19f0ec056f0aa789ffa5a8e63f",
+      "headRepository": "altanai/aipref-realtime-protocol-bindings",
+      "headRefName": "aipref-media-attachment-scope",
+      "headRefOid": "2f61c028bd68ddf7ccec0b59ec72a5ccbf2fb24d",
+      "closedAt": "2026-12-10T23:46:31Z",
+      "mergedAt": "2026-12-10T23:46:31Z",
+      "mergedBy": "altanai",
+      "mergeCommit": {
+        "oid": "145cd67bde311515ae8775da5ea6abdfb1b296e2"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 8,
+      "id": "PR_kwDORH4Ioc8AAAABWMNqMA",
+      "title": "Add an initial SIP INVITE preference example",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/pull/8",
+      "state": "MERGED",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "## Summary\n\n- Add a complete initial INVITE, 200 OK, and ACK exchange for a bidirectional audio and video call.\n- Use the existing AI-Pref header and SDP media attribute to scope a no-training declaration to the caller's outgoing audio.\n- Show why a recipient that processes the preference and a legacy recipient can return the same successful SDP answer.\n\n## Checks\n\n- Reviewed the single-file diff and ran Git's whitespace check.\n- Calculated the SDP body lengths with CRLF line endings.\n",
+      "createdAt": "2026-12-11T22:27:50Z",
+      "updatedAt": "2026-12-11T23:24:16Z",
+      "baseRepository": "altanai/aipref-realtime-protocol-bindings",
+      "baseRefName": "main",
+      "baseRefOid": "145cd67bde311515ae8775da5ea6abdfb1b296e2",
+      "headRepository": "altanai/aipref-realtime-protocol-bindings",
+      "headRefName": "add-sip-invite-preference-example",
+      "headRefOid": "11e17041e539cd6942ca019e12f5001312f0ed53",
+      "closedAt": "2026-12-11T23:24:16Z",
+      "mergedAt": "2026-12-11T23:24:16Z",
+      "mergedBy": "altanai",
+      "mergeCommit": {
+        "oid": "f267b8541f4f15896eb74dd82a8975833330e278"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 13,
+      "id": "PR_kwDORH4Ioc8AAAABWNqS0A",
+      "title": "Contrast `Content-Usage`  with retrieval of a preference object for a live SIP call",
+      "url": "https://github.com/altanai/aipref-realtime-protocol-bindings/pull/13",
+      "state": "MERGED",
+      "author": "altanai",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Show `train-ai=n` using the AIPREF vocabulary serialization in the illustrative JSON object. Explain that SIP/SDP, not HTTPS, identifies the covered media and clarify that the default combination rules apply only to independent statements about the same asset and usage category. Mid-dialog update mechanics remain in #11.\n\nCloses #12.",
+      "createdAt": "2026-12-12T00:42:44Z",
+      "updatedAt": "2026-12-12T01:13:03Z",
+      "baseRepository": "altanai/aipref-realtime-protocol-bindings",
+      "baseRefName": "main",
+      "baseRefOid": "f267b8541f4f15896eb74dd82a8975833330e278",
+      "headRepository": "altanai/aipref-realtime-protocol-bindings",
+      "headRefName": "clarify-aipref-https-retrieval",
+      "headRefOid": "aee62f12a2c8f44a8327e5e36f96c06a65e29c06",
+      "closedAt": "2026-12-12T01:13:03Z",
+      "mergedAt": "2026-12-12T01:13:03Z",
+      "mergedBy": "altanai",
+      "mergeCommit": {
+        "oid": "445d844d16866220685d6c79e02c703a03128aad"
       },
       "comments": [],
       "reviews": []
